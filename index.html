@@ -1140,7 +1140,7 @@
 
         <article class="bento-card span-2" style="--accent: var(--coral);">
           <span class="bento-num">DISCOVERY 03 · 真實翻車解剖</span>
-          <h3>壓縮到 <code class="tok tok-coral">2-bit</code> 的副作用：平均 3.5 萬字，就在要命的地方吐出怪字！</h3>
+          <h3>壓縮到 <code class="tok tok-coral">2-bit</code> 又沒開濾網：平均 3.5 萬字，就在要命的地方吐出怪字！</h3>
           <p>考卷裡有一題模擬真實職場：公司資料夾放著各月財報（檔名是 <strong><code>F06</code></strong>、<strong><code>F07R</code></strong> 這種英文編號），考 AI 能不能自己開檔查帳。原本開源引擎 <code>MacSeek</code> 在保守模式卡死了，我們微調參數 <code class="tok tok-gold">temp=0.6</code> 打開隨機抽卡幫它解卡——結果在一次回覆裡，它明明要開 <code>F07R</code>，竟抽歪吐出<strong>「<code class="tok tok-coral">F 的衣服</code>」</strong>，系統檔名一錯，當場直接出大事！</p>
           <p>為什麼會這樣？你可以把 AI 吐字想成「<strong>從裝滿十幾萬張各國字卡的字典箱子抽籤</strong>」：模型壓縮到極限 <strong>2-bit</strong> 後，箱底原本幾乎不可能抽到的怪字卡（<strong>「的衣服」、俄文、越南文</strong>）變得容易混出來；偏偏這套開源引擎預設沒裝濾網（<code class="tok tok-coral">top_p=1.0</code>），回答一放鬆就直接抽歪——這批 7 萬字複測下來，關鍵指令與程式各炸一次，等於<strong>平均約 3.5 萬字就會在要命的地方炸一次</strong>。</p>
           <p><strong>全部考試常發生嗎？不會！</strong> 穩健的 <strong>Magnitude</strong> 整場 20 題（連同保守模式的 <code>MacSeek</code>，合計超過 30 萬字）<strong>全都 0 次出包</strong>，只有「<strong>2-bit 壓縮＋把回答調活潑＋沒開濾網</strong>」三個條件同時撞上才會爆發——只要把濾網打開（<code class="tok tok-emerald">top_p=0.9</code> 或 <code class="tok tok-emerald">min_p=0.05</code>）就能輕鬆避開。</p>
