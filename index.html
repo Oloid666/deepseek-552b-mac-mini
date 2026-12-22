@@ -1140,10 +1140,11 @@
 
         <article class="bento-card span-2" style="--accent: var(--coral);">
           <span class="bento-num">DISCOVERY 03 · 真實翻車解剖</span>
-          <h3>查公司財報，2-bit 模型竟然伸手去翻「<code class="tok tok-coral">F 的衣服</code>」？（聊天沒差，工作直接炸裂）</h3>
-          <p>考卷裡有一題模擬真實職場——我們給 AI 一個公司資料夾，裡面放著各月份的財報檔案（檔名是 <strong><code>F06</code></strong>、<strong><code>F07R</code></strong> 這種英文編號），考它能不能自己開檔查帳。原本開源引擎 <code>MacSeek</code> 在保守模式卡死了，為了幫它解卡、我們把回答調「活潑一點」（<code class="tok tok-gold">temp=0.6</code>），結果它開口第一句不是去開 <code>F07R</code>，竟然煞有其事地叫系統去翻一份根本不存在的文件——<strong>「F 的衣服」</strong>！</p>
-          <p>平常聊天多出一個怪詞笑笑就算了，但在<strong>叫系統開檔、寫程式</strong>這種「差一個字就報錯」的現場直接致命（同批複測寫 Python 時也莫名多塞一個英文單字，整支程式直接語法報錯）。原因很簡單：極限壓縮到 <strong>2-bit</strong> 後，字卡箱底的怪詞（「的衣服」、俄文、越南文）變得容易浮出來，偏偏這套開源引擎預設沒裝濾網（<code class="tok tok-coral">top_p=1.0</code>），回答一放鬆就抽歪。</p>
-          <p><strong>全部考試常發生嗎？不會！</strong> 穩健的 <strong>Magnitude</strong> 整場 20 題都沒出包，只有「<strong>2-bit 壓縮＋把回答調活潑＋沒開濾網</strong>」三個條件同時撞上才會爆發——只要把濾網打開（<code class="tok tok-emerald">top_p=0.9</code> 或 <code class="tok tok-emerald">min_p=0.05</code>）就能輕鬆避開。</p>
+          <h3>壓縮到 <code class="tok tok-coral">2-bit</code> 的副作用：平均 3.5 萬字，就在要命的地方吐出怪字！</h3>
+          <p>考卷裡有一題模擬真實職場：公司資料夾放著各月財報（檔名是 <strong><code>F06</code></strong>、<strong><code>F07R</code></strong> 這種英文編號），考 AI 能不能自己開檔查帳。原本開源引擎 <code>MacSeek</code> 在保守模式卡死了，我們微調參數 <code class="tok tok-gold">temp=0.6</code> 打開隨機抽卡幫它解卡——結果在一次回覆裡，它明明要開 <code>F07R</code>，竟抽歪吐出<strong>「<code class="tok tok-coral">F 的衣服</code>」</strong>，系統檔名一錯，當場直接出大事！</p>
+          <p>為什麼會這樣？你可以把 AI 吐字想成「<strong>從裝了 12.9 萬張字卡的箱子抽籤</strong>」：模型壓縮到極限 <strong>2-bit</strong> 後，箱底原本幾乎不可能抽到的怪字卡（<strong>「的衣服」、俄文、越南文</strong>）變得容易混出來；偏偏這套開源引擎預設沒裝濾網（<code class="tok tok-coral">top_p=1.0</code>），回答一放鬆就直接抽歪——這批 7 萬字複測下來，關鍵指令與程式各炸一次，等於<strong>平均約 3.5 萬字就會在要命的地方炸一次</strong>。</p>
+          <p><strong>全部考試常發生嗎？不會！</strong> 穩健的 <strong>Magnitude</strong> 整場 20 題（連同保守模式的 <code>MacSeek</code>，合計超過 30 萬字）<strong>全都 0 次出包</strong>，只有「<strong>2-bit 壓縮＋把回答調活潑＋沒開濾網</strong>」三個條件同時撞上才會爆發——只要把濾網打開（<code class="tok tok-emerald">top_p=0.9</code> 或 <code class="tok tok-emerald">min_p=0.05</code>）就能輕鬆避開。</p>
+          <p>平常聊天偶爾冒出一個怪字笑笑就過去了，完全 OK；但在<strong>叫系統開檔、寫程式</strong>這種「差一個字就報錯」的工作現場直接整體大炸裂（同批複測寫 Python 時也多塞了一個怪字 <code class="tok tok-coral">frontiers</code>，整支程式當場語法報錯）。查個財報差點查成逛網拍，連模型自己下一秒都在紀錄裡驚呼<em>「Oops, I accidentally wrote F的衣服」</em>——只能說這件 <code>F 的衣服</code>，剛好拿來當大肥魚的遮羞布 😂。</p>
         </article>
 
         <article class="bento-card" style="--accent: var(--violet);">
