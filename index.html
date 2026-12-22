@@ -1345,7 +1345,7 @@ F06 換算新台幣 = 8.00 百萬 USD × 31.25
       <div class="rules-box">
         <h3>⚠️ 兩條地端實戰防雷鐵律（自己跑模型直接抄作業）</h3>
         <ol>
-          <li><strong>跑 2-bit 超低精度模型（尤其寫程式／Tool Call）</strong>：記得把「過濾雜字」開關打開——設定 <code class="tok tok-emerald">top_p=0.9</code> 或 <code class="tok tok-emerald">min_p=0.05</code>，別維持預設 <code class="tok tok-coral">top_p=1.0</code> 裸奔，才能擋掉 129K 詞表長尾毛邊（避免再喊 <code>F 的衣服</code>）。</li>
+          <li><strong>跑 2-bit 超低精度模型（尤其寫程式／Tool Call）</strong>：記得把「過濾雜字」開關打開——設定 <code class="tok tok-emerald">top_p=0.9</code> 或 <code class="tok tok-emerald">min_p=0.05</code>，別維持預設 <code class="tok tok-coral">top_p=1.0</code> 裸奔，才能擋掉字典箱底的怪字（避免再喊 <code>F 的衣服</code>）。</li>
           <li><strong>跑本地思考模型怕「⚡ 雷霆大思考」交白卷</strong>：拉高 <code class="tok tok-gold">max_tokens</code> 或開啟引擎的 <code class="tok tok-gold">reasoning_budget</code>，等於給焦慮學霸戴一隻手錶，別讓它光打草稿忘了寫答案。</li>
         </ol>
       </div>
