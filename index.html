@@ -978,8 +978,8 @@
 
         <article class="bento-card span-2" style="--accent: var(--coral);">
           <span class="bento-num">DISCOVERY 03 · 真實翻車解剖</span>
-          <h3>本來要查 <code>F06 / F07R</code>，卻吐出「<code class="tok tok-coral">F 的衣服</code>」！（聊天沒差，工作直接炸裂）</h3>
-          <p>明明題目給的是財報檔 <strong><code>F06</code>、<code>F07R</code></strong>，為了打破開源引擎卡死、把回答調「活潑一點」（<code class="tok tok-gold">temp=0.6</code>），結果模型竟張口要去翻一份不存在的文件——<strong>「F 的衣服」</strong>！</p>
+          <h3>查公司財報，2-bit 模型竟然伸手去翻「<code class="tok tok-coral">F 的衣服</code>」？（聊天沒差，工作直接炸裂）</h3>
+          <p>考卷裡有一題模擬真實職場——我們給 AI 一個公司資料夾，裡面放著各月份的財報檔案（檔名是 <strong><code>F06</code></strong>、<strong><code>F07R</code></strong> 這種英文編號），考它能不能自己開檔查帳。原本開源引擎 <code>MacSeek</code> 在保守模式卡死了，為了幫它解卡、我們把回答調「活潑一點」（<code class="tok tok-gold">temp=0.6</code>），結果它開口第一句不是去開 <code>F07R</code>，竟然煞有其事地叫系統去翻一份根本不存在的文件——<strong>「F 的衣服」</strong>！</p>
           <p>平常聊天多出一個怪詞笑笑就算了，但在<strong>叫系統開檔、寫程式</strong>這種「差一個字就報錯」的現場直接致命（同批複測寫 Python 時也莫名多塞一個英文單字，整支程式直接語法報錯）。原因很簡單：極限壓縮到 <strong>2-bit</strong> 後，字卡箱底的怪詞（「的衣服」、俄文、越南文）變得容易浮出來，偏偏這套開源引擎預設沒裝濾網（<code class="tok tok-coral">top_p=1.0</code>），回答一放鬆就抽歪。</p>
           <p><strong>全部考試常發生嗎？不會！</strong> 穩健的 <strong>Magnitude</strong> 整場 20 題都沒出包，只有「<strong>2-bit 壓縮＋把回答調活潑＋沒開濾網</strong>」三個條件同時撞上才會爆發——只要把濾網打開（<code class="tok tok-emerald">top_p=0.9</code> 或 <code class="tok tok-emerald">min_p=0.05</code>）就能輕鬆避開。</p>
         </article>
