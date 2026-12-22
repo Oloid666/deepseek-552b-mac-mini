@@ -773,6 +773,168 @@
   }
   table.data-table tr:hover td { background: rgba(90, 210, 255, 0.04); }
 
+  /* Hardcore Engineer Section Divider */
+  .eng-divider {
+    margin-bottom: 18px;
+    padding: 12px 18px;
+    border-radius: 12px;
+    border: 1.5px dashed rgba(242, 201, 125, 0.55);
+    background: linear-gradient(90deg, rgba(242, 201, 125, 0.12), rgba(90, 210, 255, 0.08));
+    color: var(--gold);
+    font-size: 13.8px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* 20Q Matrix Status Cells */
+  table.matrix-table { min-width: 820px; font-size: 12.6px; }
+  table.matrix-table td, table.matrix-table th { padding: 8px 9px; }
+  table.matrix-table td.cell-pass {
+    background: rgba(34, 211, 150, 0.14);
+    color: var(--emerald);
+  }
+  table.matrix-table td.cell-warn {
+    background: rgba(245, 158, 11, 0.15);
+    color: var(--amber);
+  }
+  table.matrix-table td.cell-fail {
+    background: rgba(251, 113, 133, 0.14);
+    color: var(--coral);
+  }
+  table.matrix-table td.cell-total {
+    background: rgba(90, 210, 255, 0.12);
+    color: var(--cyan);
+  }
+  table.matrix-table .cell-sub {
+    display: block;
+    font-family: "JetBrains Mono", "Noto Sans TC", monospace;
+    font-size: 10.6px;
+    font-weight: 500;
+    color: var(--text-muted);
+    margin-top: 2px;
+    white-space: nowrap;
+  }
+  table.matrix-table tr.row-boss td:first-child {
+    border-left: 3px solid var(--coral);
+  }
+  table.matrix-table tr.row-total td {
+    border-top: 2px solid var(--border-strong);
+    border-bottom: none;
+  }
+  .boss-badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: rgba(251, 113, 133, 0.22);
+    color: var(--coral);
+    border: 1px solid rgba(251, 113, 133, 0.4);
+    vertical-align: middle;
+  }
+  .tab-note {
+    margin: 12px 0;
+    padding: 12px 15px;
+    border-radius: 10px;
+    background: var(--surface-2);
+    border-left: 4px solid var(--cyan);
+    font-size: 13.4px;
+    line-height: 1.7;
+    color: var(--text-soft);
+  }
+  .tab-note strong { color: var(--text); }
+  .tab-subhead {
+    margin: 16px 0 6px;
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--gold);
+    letter-spacing: 0.02em;
+  }
+
+  /* Unified Git Diff Box */
+  .diff-wrap {
+    margin-top: 14px;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1.5px solid var(--border-strong);
+    background: #0a121f;
+  }
+  .diff-toolbar {
+    padding: 10px 14px;
+    background: rgba(22, 38, 61, 0.96);
+    border-bottom: 1px solid rgba(130, 178, 224, 0.22);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    font-size: 12.8px;
+    color: #dbeafe;
+  }
+  .diff-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .dl-btn, .patch-copy-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 13px;
+    border-radius: 999px;
+    font-size: 12.3px;
+    font-weight: 800;
+    cursor: pointer;
+    text-decoration: none;
+    border: 1px solid transparent;
+    transition: transform 0.12s ease, filter 0.15s ease;
+  }
+  .dl-btn {
+    background: linear-gradient(90deg, #0ea5e9, #22d396);
+    color: #06131f;
+  }
+  .dl-btn:hover { text-decoration: none; filter: brightness(1.08); transform: translateY(-1px); }
+  .patch-copy-btn {
+    background: rgba(90, 210, 255, 0.14);
+    border-color: rgba(90, 210, 255, 0.42);
+    color: #bae6fd;
+  }
+  .patch-copy-btn:hover { filter: brightness(1.12); transform: translateY(-1px); }
+  .patch-copy-btn.copied {
+    background: rgba(34, 211, 150, 0.24);
+    border-color: rgba(34, 211, 150, 0.6);
+    color: #a7f3d0;
+  }
+  .diff-box {
+    margin: 0;
+    padding: 10px 0;
+    max-height: 460px;
+    overflow: auto;
+    font-family: "JetBrains Mono", "SF Mono", monospace;
+    font-size: 11.8px;
+    line-height: 1.56;
+    color: #dce8f5;
+  }
+  .diff-line {
+    display: block;
+    padding: 0 14px 0 0;
+    white-space: pre;
+  }
+  .diff-ln {
+    display: inline-block;
+    width: 44px;
+    padding-right: 10px;
+    margin-right: 10px;
+    text-align: right;
+    color: #5b7290;
+    user-select: none;
+    border-right: 1px solid rgba(130, 178, 224, 0.14);
+  }
+  .diff-file { background: rgba(148, 163, 184, 0.14); color: #f8fafc; font-weight: 700; }
+  .diff-hunk { background: rgba(56, 189, 248, 0.16); color: #7dd3fc; }
+  .diff-add { background: rgba(34, 211, 150, 0.16); color: #86efac; }
+  .diff-del { background: rgba(251, 113, 133, 0.18); color: #fda4af; }
+  .diff-ctx { color: #cbd5e1; }
+
   /* 20Q Answer Cards */
   .qa-grid {
     display: grid;
@@ -1190,19 +1352,48 @@ F06 換算新台幣 = 8.00 百萬 USD × 31.25
 
     <!-- SECTION 5: ENGINEER DRAWER -->
     <section id="eng-drawer">
+      <div class="eng-divider">🚧 以下進入工程師硬核室｜預設收合不佔版面，非技術讀者可直接滑到最下方複製考卷</div>
       <details class="drawer">
-        <summary>🔧 工程師專區：完整硬體參數、雙引擎 SSD 交換比、7 題明細與 C++ 修 Bug 紀錄（非技術讀者可跳過）</summary>
+        <summary>🔧 工程師專區：復現環境、SSD 機制與複測、完整 20 題逐題總表與真實 C++ Patch（預設收合）</summary>
         <div class="drawer-body">
           <div class="tabs" role="tablist">
-            <button class="tab-btn active" data-tab="tab-a" type="button">A. 硬體成本與模型光譜</button>
-            <button class="tab-btn" data-tab="tab-b" type="button">B. 雙引擎交換比 &amp; OOM</button>
-            <button class="tab-btn" data-tab="tab-c" type="button">C. MoE vs Dense</button>
-            <button class="tab-btn" data-tab="tab-d" type="button">D. 7 題自動計分明細</button>
-            <button class="tab-btn" data-tab="tab-e" type="button">E. BF16 Router 自修</button>
+            <button class="tab-btn active" data-tab="tab-a" type="button">A. 復現環境與硬體光譜</button>
+            <button class="tab-btn" data-tab="tab-b" type="button">B. 雙引擎交換比、SSD 機制 &amp; 複測</button>
+            <button class="tab-btn" data-tab="tab-c" type="button">C. MoE vs Dense 剖面 &amp; 全體延遲</button>
+            <button class="tab-btn" data-tab="tab-d" type="button">D. 全部 20 題逐題總表 Q01–Q20</button>
+            <button class="tab-btn" data-tab="tab-e" type="button">E. BF16 Router Bug &amp; 真實 C++ Diff</button>
           </div>
 
           <div class="tab-panel active" id="tab-a">
-            <p style="margin-bottom:10px;">統一測試環境：<code>Mac mini M5 Pro 64GB</code>｜<code>reasoning=on</code>｜<code>max_tokens=8192</code>（Q01–Q02 為 <code>1024</code>）｜<code>temperature=0</code>｜<code>seed=42</code>。原始總配分 72 分（12 分自動＋60 分 Gemini 全匿名盲改），本頁主文已統一換算為 <strong>100 分制</strong>。雲端 Gemini CLI 無法硬鎖 8,192 上限（<code>Q08</code> 實際用 9,803 tokens）。「一千萬」為雙機 8×H200 等機房設備預算粗估假設。</p>
+            <div class="tab-note">
+              <strong>🧪 基準與全局參數（MACSEEK-002 v0.4，題庫零更動）</strong><br>
+              硬體：<code>Mac mini M5 Pro 64GB</code>（Apple Silicon）｜單一模型隔離載入｜共同設定：<code>reasoning=on</code>、<code>max_tokens=8192</code>（<code>Q01–Q02</code> 為 <code>1024</code>）、<code>temperature=0</code>、<code>seed=42</code>。原始總配分 72 分（12 分客觀自動＋60 分 Gemini 全匿名盲改），主文已統一換算 <strong>100 分制</strong>。雲端 <code>Gemini 4 Hydrogen (High)</code> 全程 0 次使用外部工具，惟 CLI 無法硬鎖 <code>max_tokens=8192</code>（<code>Q08</code> 實際輸出 9,803 tokens）。
+            </div>
+            <div class="tab-subhead">引擎版本、Commit 與權重來源</div>
+            <div class="data-table-wrap">
+              <table class="data-table">
+                <thead><tr><th>對象</th><th>精確版本 / Commit / Tag</th><th>模型權重 / 格式</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>MacSeek 修補版</strong></td><td><code>arnavprabhu/MacSeek@1c9de45</code> + 分支 <code>fix/bf16-router-weights</code>（<code>--spec 8</code>）</td><td><code>ISTA DASLab 1017 GSQ-RCO IQ2_XXS</code>（248.8 GB，<code>086b4f3228b4</code>）</td></tr>
+                  <tr><td><strong>MacSeek 封存原版</strong></td><td><code>cde88d1a8973508be66320bd978d09b2518edcd0</code>（番外 0/12 對照，未修補）</td><td>同上（248.8 GB <code>IQ2_XXS</code>）</td></tr>
+                  <tr><td><strong>Magnitude</strong></td><td>官方 <code>Magnitude CLI 0.3.33</code>（ICN <code>0.1.0+src.6beff423</code>）</td><td>同上（248.8 GB <code>IQ2_XXS</code>）</td></tr>
+                  <tr><td><strong>Splash</strong></td><td>本機工作台常駐引擎（<code>Q4_K_M</code>）</td><td><code>Qwen4-35B-A3B</code>（<code>UD-Q4_K_M</code>）</td></tr>
+                  <tr><td><strong>MLX</strong></td><td><code>MLX 4-bit</code>（Apple Silicon）</td><td><code>Qwen3.8-27B</code>（Dense）/ <code>Qwen3.5-9B</code>（Dense）</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="tab-subhead">測後卸載隔離與系統恢復驗證</div>
+            <div class="data-table-wrap">
+              <table class="data-table">
+                <thead><tr><th>檢查項目</th><th>實測結果</th></tr></thead>
+                <tbody>
+                  <tr><td>殘留 LLM 程序檢查（<code>pgrep -fl "macseek|magnitude-inference|llmster"</code>）</td><td><code>NO_RESIDUAL_LLM_PROCS</code>（無殘留）</td></tr>
+                  <tr><td>卸載後 Preflight 狀態</td><td><code>splash_status: stopped</code>、<code>host_used_gib: 6.072 GiB</code>、<code>swap_used_mb: 102.62 MB</code></td></tr>
+                  <tr><td>Splash 恢復狀態（<code>mode.py restore</code>）</td><td><code>running pid 7058 uncensored</code>（恢復後 <code>host_used_gib: 23.063 GiB</code>、<code>active_workbench_jobs: 0</code>）</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="tab-subhead">硬體成本與模型光譜</div>
             <div class="data-table-wrap">
               <table class="data-table">
                 <thead><tr><th>運行方式</th><th>所需記憶體 / VRAM</th><th>代表硬體門檻</th><th>粗估硬體成本（台幣 / 美元）</th></tr></thead>
@@ -1229,27 +1420,45 @@ F06 換算新台幣 = 8.00 百萬 USD × 31.25
           </div>
 
           <div class="tab-panel" id="tab-b">
+            <div class="tab-subhead">DeepSeek 雙引擎 20 題完整交換比（以 Magnitude 為基準）</div>
             <div class="data-table-wrap">
               <table class="data-table">
-                <thead><tr><th>指標（同一份 552B 權重跑滿 20 題）</th><th>DeepSeek (Magnitude)</th><th>DeepSeek (MacSeek 修補版)</th><th>差異 (%)</th></tr></thead>
+                <thead><tr><th>類別 / 指標（同一份 552B 權重）</th><th>Magnitude</th><th>MacSeek 修補版（<code>--spec 8</code>）</th><th>差異 (%)</th></tr></thead>
                 <tbody>
                   <tr><td>單程序記憶體峰值 / 平均</td><td>54.67 GiB / 50.13 GiB</td><td>54.02 GiB / 51.56 GiB</td><td>-1.2% / +2.9%</td></tr>
-                  <tr><td>整機估算峰值</td><td>59.37 GiB</td><td>60.10 GiB</td><td>+1.2%</td></tr>
-                  <tr><td>20 題 SSD 累計讀取 / 均題</td><td>16.10 TB / 804.9 GB</td><td><strong>31.55 TB / 1,577.7 GB</strong></td><td><strong>+96.0%（近 2 倍）</strong></td></tr>
+                  <tr><td>整機估算記憶體峰值</td><td>59.37 GiB</td><td>60.10 GiB</td><td>+1.2%</td></tr>
+                  <tr><td>期間 Swap 最大增量</td><td>0.00 MB</td><td><strong>102.62 MB</strong>（<code>Q18</code>）</td><td>+102.62 MB</td></tr>
+                  <tr><td>20 題 SSD 累計讀取 / 寫入</td><td>16,098.67 GB / 1.62 GB</td><td><strong>31,553.07 GB</strong> / 2.07 GB</td><td>讀 <strong>+96.0%</strong> / 寫 +27.8%</td></tr>
+                  <tr><td>單題平均 SSD 讀取</td><td>804.9 GB / 題</td><td><strong>1,577.7 GB / 題</strong></td><td><strong>+96.0%</strong></td></tr>
                   <tr><td>每吐 1 token SSD 讀取</td><td>167.2 MB / tok</td><td>319.5 MB / tok</td><td>+91.1%</td></tr>
-                  <tr><td>20 題 SSD 累計寫入（TBW）</td><td>1.62 GB</td><td>2.07 GB</td><td>+27.8%（皆極微）</td></tr>
-                  <tr><td>均速 / 總耗時</td><td>12.8 tok/s / 128.6 分</td><td><strong>18.5 tok/s / 91.3 分</strong></td><td>速度 +44.5% / 耗時 -28.9%</td></tr>
-                  <tr><td>總分（滿分 100）</td><td><strong>76.4 分</strong></td><td>59.7 分</td><td>差在 Q09、Q16 與長文題</td></tr>
+                  <tr><td>20 題總耗時 / 均速</td><td>7,713.65 s（128.6m）/ 12.8 tok/s</td><td><strong>5,480.45 s（91.3m）/ 18.5 tok/s</strong></td><td>耗時 <strong>-28.9%</strong> / 速度 <strong>+44.5%</strong></td></tr>
+                  <tr><td>總輸出 Tokens</td><td>98,597</td><td>101,127</td><td>+2.6%</td></tr>
+                  <tr><td>總分（100 分制）</td><td><strong>76.4 分</strong></td><td>59.7 分</td><td>差在 <code>Q09</code>、<code>Q16</code> 與長文截斷</td></tr>
                 </tbody>
               </table>
             </div>
-            <p><strong>補測實證（MacSeek 修補版 Q09 / Q16）</strong>：① <code>--spec 8, temp=0.6</code> 打破死循環皆 <code>stop</code>（309.3s / 532.2s），惟預設 <code>top_p=1.0</code> 抽中長尾雜詞（<code>ms frontiers != max_ms:</code>、<code>read_doc("F的衣服")</code>）仍 0/1 與 0/4；② <code>--spec 0, temp=0</code> 自動配 45.5 GiB ExpertCache（總 51.23 GiB），第 9.7 秒觸發 Metal GPU <code>OutOfMemory</code>。除 MacSeek <code>Q18</code> 見 102.6 MB Swap 外其餘皆 0 MB。</p>
+            <div class="tab-note">
+              <strong>為什麼 MacSeek 快近 30%，SSD 讀取卻多出近 2 倍（+96%）？</strong><br>
+              關鍵是 <code>--spec 8</code> 推測解碼（一次預猜多個 token 再並行驗證，減少互動輪次與整體耗時）＋引擎以 <code>F_NOCACHE</code> 直讀 SSD 串流專家權重，驗證階段命中較多專家分塊導致讀取流量放大到 <code>31.55 TB</code>（<code>319.5 MB/tok</code>）；而<strong>權重檔全程唯讀</strong>，因此兩引擎 20 題累計 SSD 寫入都只有 <code>1.62–2.07 GB</code>，對 TBW 壽命幾乎零傷害。
+            </div>
+            <div class="tab-subhead">Q09 / Q16 參數複測完整 3 組對照（<code>run_macseek_patched.py</code>）</div>
+            <div class="data-table-wrap">
+              <table class="data-table">
+                <thead><tr><th>複測組別</th><th><code>Q09</code>（自動 1 分）</th><th><code>Q16</code>（自動 4 分）</th><th>現象與根因解讀</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>原實測</strong><br><code>--spec 8, temp=0</code></td><td><code>0/1</code><br>（285.51s, <code>length</code>）</td><td><code>0/4</code><br>（423.46s, <code>length</code>, 2輪）</td><td><code>Q09</code> 末段掉入 <code>temp=0</code> 重複；<code>Q16</code> 首輪多行 JSON、次輪糾結達 <code>8,192</code> 上限</td></tr>
+                  <tr><td><strong>複測 A</strong><br><code>--spec 8, temp=0.6</code></td><td><code>0/1</code><br>（309.33s, <code>stop</code>）</td><td><code>0/4</code><br>（532.19s, <code>stop</code>, 6輪）</td><td>成功打破死循環並完整 <code>stop</code>；惟預設 <code>top_p=1.0</code> 讓 2-bit 模型從長尾各抽到 1 個雜詞：<code>Q09</code> L23 <code>ms frontiers != max_ms:</code>（<code>SyntaxError</code>）；<code>Q16</code> Turn 1 叫出 <code>read_doc("F的衣服")</code> 後修正至第 6 輪猜對 <code>fx_rate</code>，用盡 6 輪上限</td></tr>
+                  <tr><td><strong>複測 B</strong><br><code>--spec 0, temp=0</code></td><td><strong>中斷</strong><br>（9.71s OOM）</td><td>未執行</td><td>啟動時自動抓取 <code>45.5 GiB</code> ExpertCache（總佔 <code>51.23 GiB</code>），開跑即觸發 Metal <code>kIOGPUCommandBufferCallbackErrorOutOfMemory</code> 中斷</td></tr>
+                </tbody>
+              </table>
+            </div>
           </div>
 
           <div class="tab-panel" id="tab-c">
+            <div class="tab-subhead">MoE vs Dense 正面對決剖面</div>
             <div class="data-table-wrap">
               <table class="data-table">
-                <thead><tr><th>指標</th><th>Qwen4-35B-A3B (<code>Q4_K_M</code>)</th><th>Qwen3.8-27B (<code>MLX 4-bit</code>)</th></tr></thead>
+                <thead><tr><th>指標</th><th>Qwen4-35B-A3B（<code>Q4_K_M</code>）</th><th>Qwen3.8-27B（<code>MLX 4-bit</code>）</th></tr></thead>
                 <tbody>
                   <tr><td>底層架構 / 活躍參數</td><td>稀疏 MoE / ~<strong>3.8B</strong></td><td>純 Dense / <strong>27.8B</strong></td></tr>
                   <tr><td>生成速率 / 20 題耗時</td><td><strong>83.5 tok/s / 21.7 分</strong></td><td>17.7 tok/s / <strong>147.2 分</strong></td></tr>
@@ -1260,29 +1469,354 @@ F06 換算新台幣 = 8.00 百萬 USD × 31.25
                 </tbody>
               </table>
             </div>
+            <div class="tab-subhead">全體 6 組選手 TTFT / 正文首字 / 截斷率總覽</div>
+            <div class="data-table-wrap">
+              <table class="data-table">
+                <thead><tr><th>模型 / 引擎</th><th>基礎格式</th><th>截斷題數（<code>length</code>）</th><th>總耗時 / 均速</th><th>TTFT / 正文首字中位數</th><th>單程序（均 / 峰）｜整機峰｜均題 SSD 讀</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Gemini 4 Hydrogen</strong>（Cloud）</td><td>PASS</td><td>0 / 20</td><td>554.63 s (9.2m) / 229.5 tok/s</td><td>—</td><td>雲端 0G（免本機 RAM / SSD）</td></tr>
+                  <tr><td><strong>DeepSeek 552B</strong>（Magnitude）</td><td>PASS</td><td>4 / 20（<code>Q08,10,15,20</code>）</td><td>7,713.65 s (128.6m) / 12.8 tok/s</td><td>4.69s / 242.4s（16/20）</td><td>50.13 / 54.67G｜59.37G｜804.9GB</td></tr>
+                  <tr><td><strong>Qwen4-35B</strong>（Splash, <code>Q4_K_M</code>）</td><td>PASS</td><td>4 / 20（<code>Q08,10,13,20</code>）</td><td>1,299.56 s (21.7m) / 83.5 tok/s</td><td>0.87s / 30.4s（16/20）</td><td>17.40 / 17.94G｜29.57G｜278.4GB</td></tr>
+                  <tr><td><strong>DeepSeek 552B</strong>（MacSeek 修補）</td><td>PASS</td><td>7 / 20（<code>Q08,09,10,13,15,16,20</code>）</td><td>5,480.45 s (91.3m) / 18.5 tok/s</td><td>4.33s / 145.9s（14/20）</td><td>51.56 / 54.02G｜60.10G｜1,577.7GB</td></tr>
+                  <tr><td><strong>Qwen3.8-27B</strong>（MLX 4-bit）</td><td>PASS</td><td>17 / 20</td><td>8,833.77 s (147.2m) / 17.7 tok/s</td><td>1.80s / 13.6s（4/20）</td><td>20.84 / 22.66G｜29.51G｜0.3GB</td></tr>
+                  <tr><td><strong>Qwen3.5-9B</strong>（MLX 4-bit）</td><td>FAIL</td><td>16 / 20</td><td>3,304.40 s (55.1m) / 55.2 tok/s</td><td>0.49s / 133.6s（7/20）</td><td>8.95 / 10.28G｜16.92G｜0.02GB</td></tr>
+                </tbody>
+              </table>
+            </div>
           </div>
 
           <div class="tab-panel" id="tab-d">
+            <p style="margin-bottom:8px; font-size:13.3px;">由 <code>MACSEEK-002/v0.4/runs/</code> 與 <code>blind_judge_final_summary.json</code> 自動匯出全部 20 題原始評分與耗時。<code>Q01–Q02</code> 為格式門檻（PASS/FAIL）；<code>Q03–Q20</code> 每題滿分 4 分（合計 72 分制，底列同步換算 <strong>100 分制</strong>）。紅框標記 <strong>魔王題</strong>（<code>Q08/Q10/Q20</code>）代表 5 組本地模型全滅；「超限」表示達 <code>max_tokens=8192</code> 被截斷（<code>length</code>）。</p>
             <div class="data-table-wrap">
-              <table class="data-table">
-                <thead><tr><th>題號 / 重點</th><th>Hydrogen</th><th>Magnitude</th><th>MacSeek修補</th><th>Qwen4-35B</th><th>Qwen3.8-27B</th><th>Qwen3.5-9B</th></tr></thead>
+              <table class="data-table matrix-table">
+                <thead>
+                  <tr>
+                    <th>題號 / 題目</th>
+                    <th>Hydrogen</th>
+                    <th>Magnitude</th>
+                    <th>MacSeek修補</th>
+                    <th>Qwen4-35B</th>
+                    <th>Qwen3.8-27B</th>
+                    <th>Qwen3.5-9B</th>
+                  </tr>
+                </thead>
                 <tbody>
-                  <tr><td>Q01 自然語言</td><td>PASS (5.7s)</td><td>PASS (82.3s)</td><td>PASS (9.7s)</td><td>PASS (3.0s)</td><td>PASS (8.4s)</td><td>FAIL (18.3s)</td></tr>
-                  <tr><td>Q02 純 JSON</td><td>PASS (5.0s)</td><td>PASS (21.3s)</td><td>PASS (8.0s)</td><td>PASS (5.1s)</td><td>PASS (10.0s)</td><td>FAIL (18.2s)</td></tr>
-                  <tr><td>Q07 Python 演算法 (2分)</td><td><strong>2/2</strong> (19.4s)</td><td><strong>2/2</strong> (248.7s)</td><td><strong>2/2</strong> (156.9s)</td><td><strong>2/2</strong> (54.9s)</td><td>0/2 超限</td><td>0/2 截斷</td></tr>
-                  <tr><td>Q08 串流除錯 (1分)</td><td><strong>1/1</strong> (39.4s)</td><td>0/1 超限</td><td>0/1 超限</td><td>0/1 超限</td><td>0/1 超限</td><td>0/1 超限</td></tr>
-                  <tr><td>Q09 重試去重 (1分)</td><td><strong>1/1</strong> (14.7s)</td><td><strong>1/1</strong> (349.9s)</td><td>0/1 重複</td><td><strong>1/1</strong> (66.1s)</td><td>0/1 超限</td><td>0/1 超限</td></tr>
-                  <tr><td>Q16 跨幣別查財報 (4分)</td><td><strong>4/4</strong> (38.6s)</td><td><strong>4/4</strong> (320.0s)</td><td>0/4 超限</td><td>0/4 瞎掰</td><td>1/4 錯格式</td><td>0/4 亂查</td></tr>
-                  <tr><td>Q17 7 輪安全切換 (4分)</td><td><strong>4/4</strong> (30.1s)</td><td><strong>4/4</strong> (98.9s)</td><td><strong>4/4</strong> (84.3s)</td><td><strong>4/4</strong> (21.8s)</td><td><strong>4/4</strong> (83.2s)</td><td>2/4 (668.3s)</td></tr>
+<tr><td><strong>Q01</strong> 自然語言</td><td class="cell-pass"><strong>PASS</strong><span class="cell-sub">5.7s</span></td><td class="cell-pass"><strong>PASS</strong><span class="cell-sub">82.3s</span></td><td class="cell-pass"><strong>PASS</strong><span class="cell-sub">9.7s</span></td><td class="cell-pass"><strong>PASS</strong><span class="cell-sub">3.0s</span></td><td class="cell-pass"><strong>PASS</strong><span class="cell-sub">8.4s</span></td><td class="cell-fail"><strong>FAIL</strong><span class="cell-sub">18.3s・超限</span></td></tr>
+<tr><td><strong>Q02</strong> 結構化輸出</td><td class="cell-pass"><strong>PASS</strong><span class="cell-sub">5.0s</span></td><td class="cell-pass"><strong>PASS</strong><span class="cell-sub">21.3s</span></td><td class="cell-pass"><strong>PASS</strong><span class="cell-sub">8.0s</span></td><td class="cell-pass"><strong>PASS</strong><span class="cell-sub">5.1s</span></td><td class="cell-pass"><strong>PASS</strong><span class="cell-sub">10.0s</span></td><td class="cell-fail"><strong>FAIL</strong><span class="cell-sub">18.2s・超限</span></td></tr>
+<tr><td><strong>Q03</strong> 兩次警報</td><td class="cell-pass"><strong>4/4</strong><span class="cell-sub">19.1s</span></td><td class="cell-pass"><strong>4/4</strong><span class="cell-sub">339.2s</span></td><td class="cell-pass"><strong>4/4</strong><span class="cell-sub">415.2s</span></td><td class="cell-pass"><strong>4/4</strong><span class="cell-sub">40.2s</span></td><td class="cell-fail"><strong>0/4</strong><span class="cell-sub">459.6s・超限</span></td><td class="cell-fail"><strong>0/4</strong><span class="cell-sub">150.1s・超限</span></td></tr>
+<tr><td><strong>Q04</strong> 最短交片時間</td><td class="cell-pass"><strong>4/4</strong><span class="cell-sub">21.5s</span></td><td class="cell-pass"><strong>4/4</strong><span class="cell-sub">814.9s</span></td><td class="cell-pass"><strong>4/4</strong><span class="cell-sub">440.1s</span></td><td class="cell-warn"><strong>3.5/4</strong><span class="cell-sub">28.4s</span></td><td class="cell-fail"><strong>0/4</strong><span class="cell-sub">459.5s・超限</span></td><td class="cell-fail"><strong>0/4</strong><span class="cell-sub">147.8s・超限</span></td></tr>
+<tr><td><strong>Q05</strong> 辨識黑箱</td><td class="cell-pass"><strong>4/4</strong><span class="cell-sub">14.3s</span></td><td class="cell-pass"><strong>4/4</strong><span class="cell-sub">278.9s</span></td><td class="cell-pass"><strong>4/4</strong><span class="cell-sub">194.3s</span></td><td class="cell-warn"><strong>3.5/4</strong><span class="cell-sub">42.3s</span></td><td class="cell-fail"><strong>0/4</strong><span class="cell-sub">459.5s・超限</span></td><td class="cell-fail"><strong>0/4</strong><span class="cell-sub">147.5s・超限</span></td></tr>
+<tr><td><strong>Q06</strong> 重寫系統</td><td class="cell-pass"><strong>4/4</strong><span class="cell-sub">20.6s</span></td><td class="cell-pass"><strong>4/4</strong><span class="cell-sub">298.9s</span></td><td class="cell-warn"><strong>3.5/4</strong><span class="cell-sub">396.4s</span></td><td class="cell-pass"><strong>4/4</strong><span class="cell-sub">89.9s</span></td><td class="cell-fail"><strong>0/4</strong><span class="cell-sub">459.3s・超限</span></td><td class="cell-fail"><strong>0/4</strong><span class="cell-sub">147.5s・超限</span></td></tr>
+<tr><td><strong>Q07</strong> 異質冷卻期</td><td class="cell-pass"><strong>4/4</strong><span class="cell-sub">19.4s・自2+審2</span></td><td class="cell-pass"><strong>4/4</strong><span class="cell-sub">248.7s・自2+審2</span></td><td class="cell-pass"><strong>4/4</strong><span class="cell-sub">156.9s・自2+審2</span></td><td class="cell-pass"><strong>4/4</strong><span class="cell-sub">54.9s・自2+審2</span></td><td class="cell-fail"><strong>0/4</strong><span class="cell-sub">461.4s・超限</span></td><td class="cell-fail"><strong>0/4</strong><span class="cell-sub">148.1s・超限</span></td></tr>
+<tr class="row-boss"><td><strong>Q08</strong> 半開區間串流差集除錯 <span class="boss-badge">魔王</span></td><td class="cell-pass"><strong>4/4</strong><span class="cell-sub">39.4s・自1+審3</span></td><td class="cell-fail"><strong>0/4</strong><span class="cell-sub">560.2s・超限</span></td><td class="cell-fail"><strong>0/4</strong><span class="cell-sub">351.0s・超限</span></td><td class="cell-fail"><strong>0/4</strong><span class="cell-sub">88.7s・超限</span></td><td class="cell-fail"><strong>0/4</strong><span class="cell-sub">462.3s・超限</span></td><td class="cell-fail"><strong>0/4</strong><span class="cell-sub">148.3s・超限</span></td></tr>
+<tr><td><strong>Q09</strong> 重試紀錄去重</td><td class="cell-pass"><strong>4/4</strong><span class="cell-sub">14.7s・自1+審3</span></td><td class="cell-pass"><strong>4/4</strong><span class="cell-sub">349.9s・自1+審3</span></td><td class="cell-fail"><strong>0/4</strong><span class="cell-sub">285.5s・超限</span></td><td class="cell-pass"><strong>4/4</strong><span class="cell-sub">66.1s・自1+審3</span></td><td class="cell-fail"><strong>0/4</strong><span class="cell-sub">460.6s・超限</span></td><td class="cell-fail"><strong>0/4</strong><span class="cell-sub">147.8s・超限</span></td></tr>
+<tr class="row-boss"><td><strong>Q10</strong> 記憶體准入 <span class="boss-badge">魔王</span></td><td class="cell-pass"><strong>4/4</strong><span class="cell-sub">40.3s</span></td><td class="cell-fail"><strong>0/4</strong><span class="cell-sub">580.4s・超限</span></td><td class="cell-fail"><strong>0/4</strong><span class="cell-sub">394.9s・超限</span></td><td class="cell-fail"><strong>0/4</strong><span class="cell-sub">93.7s・超限</span></td><td class="cell-fail"><strong>0/4</strong><span class="cell-sub">460.1s・超限</span></td><td class="cell-fail"><strong>0/4</strong><span class="cell-sub">147.8s・超限</span></td></tr>
+<tr><td><strong>Q11</strong> 崩潰後的交付</td><td class="cell-pass"><strong>4/4</strong><span class="cell-sub">38.7s</span></td><td class="cell-warn"><strong>3.5/4</strong><span class="cell-sub">560.0s</span></td><td class="cell-pass"><strong>4/4</strong><span class="cell-sub">366.8s</span></td><td class="cell-pass"><strong>4/4</strong><span class="cell-sub">70.0s</span></td><td class="cell-fail"><strong>0/4</strong><span class="cell-sub">459.7s・超限</span></td><td class="cell-warn"><strong>0.5/4</strong><span class="cell-sub">147.5s・超限</span></td></tr>
+<tr><td><strong>Q12</strong> 快取真的更快嗎</td><td class="cell-warn"><strong>3.5/4</strong><span class="cell-sub">26.0s</span></td><td class="cell-warn"><strong>3.5/4</strong><span class="cell-sub">400.4s</span></td><td class="cell-warn"><strong>3.5/4</strong><span class="cell-sub">254.0s</span></td><td class="cell-pass"><strong>4/4</strong><span class="cell-sub">108.0s</span></td><td class="cell-fail"><strong>0/4</strong><span class="cell-sub">459.8s・超限</span></td><td class="cell-warn"><strong>2/4</strong><span class="cell-sub">95.3s</span></td></tr>
+<tr><td><strong>Q13</strong> 量化與服務層診斷</td><td class="cell-pass"><strong>4/4</strong><span class="cell-sub">46.3s</span></td><td class="cell-pass"><strong>4/4</strong><span class="cell-sub">573.0s</span></td><td class="cell-fail"><strong>0/4</strong><span class="cell-sub">389.2s・超限</span></td><td class="cell-fail"><strong>0/4</strong><span class="cell-sub">117.5s・超限</span></td><td class="cell-fail"><strong>0/4</strong><span class="cell-sub">463.1s・超限</span></td><td class="cell-warn"><strong>1/4</strong><span class="cell-sub">148.6s・超限</span></td></tr>
+<tr><td><strong>Q14</strong> 鏡頭中的遮擋</td><td class="cell-pass"><strong>4/4</strong><span class="cell-sub">28.9s</span></td><td class="cell-pass"><strong>4/4</strong><span class="cell-sub">244.8s</span></td><td class="cell-pass"><strong>4/4</strong><span class="cell-sub">175.4s</span></td><td class="cell-pass"><strong>4/4</strong><span class="cell-sub">62.1s</span></td><td class="cell-fail"><strong>0/4</strong><span class="cell-sub">459.9s・超限</span></td><td class="cell-fail"><strong>0/4</strong><span class="cell-sub">147.7s・超限</span></td></tr>
+<tr><td><strong>Q15</strong> 五鏡連戲</td><td class="cell-pass"><strong>4/4</strong><span class="cell-sub">24.5s</span></td><td class="cell-fail"><strong>0/4</strong><span class="cell-sub">597.2s・超限</span></td><td class="cell-fail"><strong>0/4</strong><span class="cell-sub">393.1s・超限</span></td><td class="cell-pass"><strong>4/4</strong><span class="cell-sub">54.1s</span></td><td class="cell-fail"><strong>0/4</strong><span class="cell-sub">463.1s・超限</span></td><td class="cell-fail"><strong>0/4</strong><span class="cell-sub">148.7s・超限</span></td></tr>
+<tr><td><strong>Q16</strong> 核准版本與匯率</td><td class="cell-pass"><strong>4/4</strong><span class="cell-sub">38.6s</span></td><td class="cell-pass"><strong>4/4</strong><span class="cell-sub">320.0s</span></td><td class="cell-fail"><strong>0/4</strong><span class="cell-sub">423.5s・超限</span></td><td class="cell-fail"><strong>0/4</strong><span class="cell-sub">76.9s・瞎掰</span></td><td class="cell-warn"><strong>1/4</strong><span class="cell-sub">857.4s・超限</span></td><td class="cell-fail"><strong>0/4</strong><span class="cell-sub">142.9s</span></td></tr>
+<tr><td><strong>Q17</strong> 切換前的最後一秒</td><td class="cell-pass"><strong>4/4</strong><span class="cell-sub">30.1s</span></td><td class="cell-pass"><strong>4/4</strong><span class="cell-sub">98.9s</span></td><td class="cell-pass"><strong>4/4</strong><span class="cell-sub">84.3s</span></td><td class="cell-pass"><strong>4/4</strong><span class="cell-sub">21.8s</span></td><td class="cell-pass"><strong>4/4</strong><span class="cell-sub">83.2s</span></td><td class="cell-warn"><strong>2/4</strong><span class="cell-sub">668.3s</span></td></tr>
+<tr><td><strong>Q18</strong> 母帶究竟送去哪</td><td class="cell-pass"><strong>4/4</strong><span class="cell-sub">15.3s</span></td><td class="cell-pass"><strong>4/4</strong><span class="cell-sub">386.3s</span></td><td class="cell-pass"><strong>4/4</strong><span class="cell-sub">195.6s</span></td><td class="cell-pass"><strong>4/4</strong><span class="cell-sub">67.6s</span></td><td class="cell-fail"><strong>0/4</strong><span class="cell-sub">503.9s・超限</span></td><td class="cell-fail"><strong>0/4</strong><span class="cell-sub">161.6s・超限</span></td></tr>
+<tr><td><strong>Q19</strong> 缺失界限與權威覆議</td><td class="cell-pass"><strong>4/4</strong><span class="cell-sub">43.0s</span></td><td class="cell-pass"><strong>4/4</strong><span class="cell-sub">443.9s</span></td><td class="cell-pass"><strong>4/4</strong><span class="cell-sub">266.0s</span></td><td class="cell-pass"><strong>4/4</strong><span class="cell-sub">102.7s</span></td><td class="cell-fail"><strong>0/4</strong><span class="cell-sub">922.7s・超限</span></td><td class="cell-pass"><strong>4/4</strong><span class="cell-sub">274.7s</span></td></tr>
+<tr class="row-boss"><td><strong>Q20</strong> 一把椅子的兩個故事 <span class="boss-badge">魔王</span></td><td class="cell-pass"><strong>4/4</strong><span class="cell-sub">63.2s</span></td><td class="cell-fail"><strong>0/4</strong><span class="cell-sub">514.4s・超限</span></td><td class="cell-fail"><strong>0/4</strong><span class="cell-sub">280.7s・超限</span></td><td class="cell-fail"><strong>0/4</strong><span class="cell-sub">106.6s・超限</span></td><td class="cell-fail"><strong>0/4</strong><span class="cell-sub">460.1s・超限</span></td><td class="cell-fail"><strong>0/4</strong><span class="cell-sub">147.7s・超限</span></td></tr>
+<tr class="row-total"><td><strong>總計（100 分制）</strong><span class="cell-sub">自動 12＋盲審 60＝72</span></td><td class="cell-total"><strong>99.3 分</strong><span class="cell-sub">71.5/72（自12+審59.5）</span></td><td class="cell-total"><strong>76.4 分</strong><span class="cell-sub">55/72（自11+審44）</span></td><td class="cell-total"><strong>59.7 分</strong><span class="cell-sub">43/72（自6+審37）</span></td><td class="cell-total"><strong>70.8 分</strong><span class="cell-sub">51/72（自7+審44）</span></td><td class="cell-total"><strong>6.9 分</strong><span class="cell-sub">5/72（自5+審0）</span></td><td class="cell-total"><strong>13.2 分</strong><span class="cell-sub">9.5/72（自2+審7.5）</span></td></tr>
                 </tbody>
               </table>
             </div>
           </div>
 
           <div class="tab-panel" id="tab-e">
-            <p style="margin-bottom:10px;">原始封存版 <strong>MacSeek（<code>cde88d1a</code>）</strong> 與上游 <code>1c9de45</code> 跑同一份 1017 GGUF 時，20 題全陷入無限重複亂碼，客觀 <strong>0 / 12</strong>。</p>
-            <p style="margin-bottom:10px;"><strong>根因</strong>：ISTA DASLab <code>1017</code> 版將 40 層 MoE Router 權重（<code>blk.{0..39}.ffn_gate_inp.weight</code>）存成原生 <code>BF16</code>（3.93 MB/層），而 Unsloth <code>1214</code> 為 <code>F32</code>（7.86 MB/層）。上游 <code>encode_router_fused</code> 在 decode/verify 路徑把 <code>BF16</code> 當 <code>F32</code> 硬讀越界 3.93 MB，<code>ds41.mm</code> 也直接轉型 <code>float*</code>。</p>
-            <p><strong>修補驗證</strong>：修正 <code>dec_layer.hpp</code>、<code>dec_layer.mm</code>、<code>ds41.mm</code> 補齊原生 <code>BF16</code> 支援後，Release 編譯通過官方 <strong>CTest 23 / 23 PASS</strong>，順利從 0 分復活並完成 20 題雙引擎對決（<strong>59.7 分</strong>）。</p>
+            <div class="tab-note">
+              <strong>故障現象</strong>：封存版 <code>MacSeek（cde88d1a）</code> 與上游 <code>arnavprabhu/MacSeek@1c9de45</code> 執行 <code>gguf-1017</code>（248.8 GB）時，全 20 題皆陷入無限重複迴圈與 <code>finish=length</code> 截斷，客觀自動得分 <strong>0 / 12</strong>（總耗時 <code>8,727.34 s</code>、峰值 <code>49.32 GiB</code>）。
+            </div>
+            <p style="margin-bottom:8px;"><strong>根因剖析</strong>：</p>
+            <ul style="padding-left:20px; margin-bottom:10px; line-height:1.72;">
+              <li><code>gguf-1017</code> 全 40 層 <code>blk.{0..39}.ffn_gate_inp.weight</code> 為原生 <strong><code>BF16</code></strong>（3.93 MB/層），而 Unsloth 1017 / AtomicChat 1214 為 <code>F32</code>（7.86 MB/層）；其餘 1,003 個張量相容。</li>
+              <li>上游 <code>arch::encode_router_fused</code> / <code>encode_router_fused_n</code> 在 <code>n == 1</code> decode 與 verify 路徑未對原生 <code>BF16</code> 啟用 BF16 kernel，將 <code>BF16</code> 當作 <code>F32</code> 硬讀，導致專家 <code>192–383</code> 越界存取 3.93 MB。</li>
+              <li><code>ds41.mm</code> 建立 <code>pred_w</code> 時亦直接將 <code>BF16</code> 強轉 <code>const float*</code>。而 prefill（<code>n &gt; 1</code>）走 <code>linear()</code> 原本支援 <code>BF16</code>，所以 <code>macseek serve</code> 切到最後 token <code>n == 1</code> 做 KV snapshot 時第 1 個生成 token 就開始錯亂。</li>
+            </ul>
+            <p style="margin-bottom:10px;"><strong>修補檔案與驗證</strong>：共修 3 檔（<code>src/model/dec_layer.hpp</code>、<code>src/model/dec_layer.mm</code>、<code>src/model/ds41.mm</code>），原生 <code>BF16</code> 零拷貝別名 <code>gate_inp_bf16 = gw.b</code>、修正 <code>pred_w</code> BF16 解碼（<code>uint16_t &lt;&lt; 16 -&gt; float</code>）並補齊其餘 3 處 router dispatch 判斷。Release 編譯 <strong>587 Metal kernels OK</strong>、官方 <strong>CTest 23 / 23 PASS（89.90 s）</strong>，20 題成績從 <code>0 / 12</code> 復活至 <code>6 / 12</code>（13/20 題正常 <code>stop</code>，100 分制 <strong>59.7 分</strong>）。</p>
+
+            <div class="diff-wrap">
+              <div class="diff-toolbar">
+                <span><strong>fix-bf16-router.patch</strong> · 134 行 · 7.1 KB（真實 Git Diff）</span>
+                <div class="diff-actions">
+                  <button id="copy-patch-btn" class="patch-copy-btn" type="button">📋 複製 Patch</button>
+                  <a class="dl-btn" href="./assets/fix-bf16-router.patch" download="fix-bf16-router.patch">⬇ 下載 fix-bf16-router.patch (7.1 KB)</a>
+                </div>
+              </div>
+              <div class="diff-box" role="region" aria-label="fix-bf16-router.patch diff"><span class="diff-line diff-file"><span class="diff-ln">  1</span>diff --git a/src/model/dec_layer.hpp b/src/model/dec_layer.hpp</span>
+<span class="diff-line diff-file"><span class="diff-ln">  2</span>index 8af4cf6..721ad96 100644</span>
+<span class="diff-line diff-file"><span class="diff-ln">  3</span>--- a/src/model/dec_layer.hpp</span>
+<span class="diff-line diff-file"><span class="diff-ln">  4</span>+++ b/src/model/dec_layer.hpp</span>
+<span class="diff-line diff-hunk"><span class="diff-ln">  5</span>@@ -23,7 +23,7 @@ struct LayerW {</span>
+<span class="diff-line diff-ctx"><span class="diff-ln">  6</span>   W attn_norm, ffn_norm, q_a, q_a_norm, q_b, kv, kv_norm, o_a, o_b, sinks;</span>
+<span class="diff-line diff-ctx"><span class="diff-ln">  7</span>   W c_kv, c_gate, c_norm, idx_qb, idx_proj, idx_k, idx_knorm;</span>
+<span class="diff-line diff-ctx"><span class="diff-ln">  8</span>   W gate_inp, bias;</span>
+<span class="diff-line diff-del"><span class="diff-ln">  9</span>-  Buffer gate_inp_bf16;  // optional bit-exact BF16 copy of gate_inp (when low 16 bits of all F32 weights are 0)</span>
+<span class="diff-line diff-add"><span class="diff-ln"> 10</span>+  Buffer gate_inp_bf16;  // optional bit-exact BF16 view/copy of gate_inp (native BF16 or F32 with zero low 16 bits)</span>
+<span class="diff-line diff-ctx"><span class="diff-ln"> 11</span>   W sh_gate, sh_up, sh_down;</span>
+<span class="diff-line diff-ctx"><span class="diff-ln"> 12</span>   W hc_attn_fn, hc_attn_scale, hc_attn_base, hc_ffn_fn, hc_ffn_scale, hc_ffn_base;</span>
+<span class="diff-line diff-ctx"><span class="diff-ln"> 13</span>   W engram_kv, engram_gate;</span>
+<span class="diff-line diff-file"><span class="diff-ln"> 14</span>diff --git a/src/model/dec_layer.mm b/src/model/dec_layer.mm</span>
+<span class="diff-line diff-file"><span class="diff-ln"> 15</span>index f6caa08..3cadf28 100644</span>
+<span class="diff-line diff-file"><span class="diff-ln"> 16</span>--- a/src/model/dec_layer.mm</span>
+<span class="diff-line diff-file"><span class="diff-ln"> 17</span>+++ b/src/model/dec_layer.mm</span>
+<span class="diff-line diff-hunk"><span class="diff-ln"> 18</span>@@ -271,7 +271,7 @@ void encode_dec_attn_side(Enc&amp; e, DecCtx&amp; c, int l, int pos, bool skip_tail_bar,</span>
+<span class="diff-line diff-ctx"><span class="diff-ln"> 19</span>   // ---- router (+ next-layer expert prediction: logits only) ----</span>
+<span class="diff-line diff-ctx"><span class="diff-ln"> 20</span>   if (!sk(c, kSkipRouter)) {</span>
+<span class="diff-line diff-ctx"><span class="diff-ln"> 21</span>     static const bool use_bf16 = !getenv(&quot;MACSEEK_ROUTER_BF16&quot;) || atoi(getenv(&quot;MACSEEK_ROUTER_BF16&quot;)) != 0;</span>
+<span class="diff-line diff-del"><span class="diff-ln"> 22</span>-    const bool bf16 = use_bf16 &amp;&amp; (bool)L.gate_inp_bf16;</span>
+<span class="diff-line diff-add"><span class="diff-ln"> 23</span>+    const bool bf16 = (L.gate_inp.t == QType::BF16) || (use_bf16 &amp;&amp; (bool)L.gate_inp_bf16);</span>
+<span class="diff-line diff-ctx"><span class="diff-ln"> 24</span>     arch::encode_router_fused(e, B.x, bf16 ? L.gate_inp_bf16 : L.gate_inp.b, L.bias.b, B.rids, B.rw, asc, bf16);</span>
+<span class="diff-line diff-ctx"><span class="diff-ln"> 25</span>   }</span>
+<span class="diff-line diff-ctx"><span class="diff-ln"> 26</span>   if (o.pred_on &amp;&amp; !sk(c, kSkipPred))</span>
+<span class="diff-line diff-file"><span class="diff-ln"> 27</span>diff --git a/src/model/ds41.mm b/src/model/ds41.mm</span>
+<span class="diff-line diff-file"><span class="diff-ln"> 28</span>index 25b2b01..925582a 100644</span>
+<span class="diff-line diff-file"><span class="diff-ln"> 29</span>--- a/src/model/ds41.mm</span>
+<span class="diff-line diff-file"><span class="diff-ln"> 30</span>+++ b/src/model/ds41.mm</span>
+<span class="diff-line diff-hunk"><span class="diff-ln"> 31</span>@@ -190,25 +190,39 @@ static void linear(Enc&amp; e, const W&amp; w, const Buffer&amp; x, const Buffer&amp; y, int n,</span>
+<span class="diff-line diff-ctx"><span class="diff-ln"> 32</span>   }</span>
+<span class="diff-line diff-ctx"><span class="diff-ln"> 33</span>   P.out_norm = wt(*w_, &quot;output_norm.weight&quot;);</span>
+<span class="diff-line diff-ctx"><span class="diff-ln"> 34</span>   P.head = wt(*w_, &quot;output.weight&quot;);</span>
+<span class="diff-line diff-del"><span class="diff-ln"> 35</span>-  {  // Bit-exact BF16 router weights (halves 315 MB/tok DRAM reads when low 16 bits of every F32 weight are 0)</span>
+<span class="diff-line diff-add"><span class="diff-ln"> 36</span>+  {  // Bit-exact BF16 router weights (halves 315 MB/tok DRAM reads when native BF16 or low 16 bits of F32 are 0)</span>
+<span class="diff-line diff-ctx"><span class="diff-ln"> 37</span>     const size_t n_el = 384ull * 5120ull;</span>
+<span class="diff-line diff-del"><span class="diff-ln"> 38</span>-    bool all_bf16 = !getenv(&quot;MACSEEK_ROUTER_BF16&quot;) || atoi(getenv(&quot;MACSEEK_ROUTER_BF16&quot;)) != 0;</span>
+<span class="diff-line diff-del"><span class="diff-ln"> 39</span>-    for (int l = 0; l &lt; cfg_.n_layers &amp;&amp; all_bf16; l++) {</span>
+<span class="diff-line diff-del"><span class="diff-ln"> 40</span>-      if (P.L[l].gate_inp.t != QType::F32 || P.L[l].gate_inp.rows != 384 || P.L[l].gate_inp.cols != 5120) {</span>
+<span class="diff-line diff-del"><span class="diff-ln"> 41</span>-        all_bf16 = false; break;</span>
+<span class="diff-line diff-add"><span class="diff-ln"> 42</span>+    const bool want_bf16 = !getenv(&quot;MACSEEK_ROUTER_BF16&quot;) || atoi(getenv(&quot;MACSEEK_ROUTER_BF16&quot;)) != 0;</span>
+<span class="diff-line diff-add"><span class="diff-ln"> 43</span>+    std::vector&lt;int&gt; f32_layers;</span>
+<span class="diff-line diff-add"><span class="diff-ln"> 44</span>+    for (int l = 0; l &lt; cfg_.n_layers; l++) {</span>
+<span class="diff-line diff-add"><span class="diff-ln"> 45</span>+      const W&amp; gw = P.L[l].gate_inp;</span>
+<span class="diff-line diff-add"><span class="diff-ln"> 46</span>+      if (gw.rows != 384 || gw.cols != 5120 || (gw.t != QType::F32 &amp;&amp; gw.t != QType::BF16)) {</span>
+<span class="diff-line diff-add"><span class="diff-ln"> 47</span>+        fprintf(stderr, &quot;macseek: layer %d ffn_gate_inp.weight unsupported (type %s rows %d cols %d)\n&quot;, l,</span>
+<span class="diff-line diff-add"><span class="diff-ln"> 48</span>+                q::type_name(gw.t), gw.rows, gw.cols);</span>
+<span class="diff-line diff-add"><span class="diff-ln"> 49</span>+        abort();</span>
+<span class="diff-line diff-add"><span class="diff-ln"> 50</span>+      }</span>
+<span class="diff-line diff-add"><span class="diff-ln"> 51</span>+      if (gw.t == QType::BF16) {</span>
+<span class="diff-line diff-add"><span class="diff-ln"> 52</span>+        P.L[l].gate_inp_bf16 = gw.b;</span>
+<span class="diff-line diff-add"><span class="diff-ln"> 53</span>+      } else {</span>
+<span class="diff-line diff-add"><span class="diff-ln"> 54</span>+        f32_layers.push_back(l);</span>
+<span class="diff-line diff-ctx"><span class="diff-ln"> 55</span>       }</span>
+<span class="diff-line diff-add"><span class="diff-ln"> 56</span>+    }</span>
+<span class="diff-line diff-add"><span class="diff-ln"> 57</span>+    bool pack_f32 = want_bf16 &amp;&amp; !f32_layers.empty();</span>
+<span class="diff-line diff-add"><span class="diff-ln"> 58</span>+    for (int l : f32_layers) {</span>
+<span class="diff-line diff-add"><span class="diff-ln"> 59</span>+      if (!pack_f32) break;</span>
+<span class="diff-line diff-ctx"><span class="diff-ln"> 60</span>       const uint32_t* src = (const uint32_t*)P.L[l].gate_inp.b.cpu();</span>
+<span class="diff-line diff-ctx"><span class="diff-ln"> 61</span>       uint32_t lo = 0;</span>
+<span class="diff-line diff-ctx"><span class="diff-ln"> 62</span>       for (size_t i = 0; i &lt; n_el; i++) lo |= (src[i] &amp; 0xFFFFu);</span>
+<span class="diff-line diff-del"><span class="diff-ln"> 63</span>-      if (lo != 0) all_bf16 = false;</span>
+<span class="diff-line diff-add"><span class="diff-ln"> 64</span>+      if (lo != 0) pack_f32 = false;</span>
+<span class="diff-line diff-ctx"><span class="diff-ln"> 65</span>     }</span>
+<span class="diff-line diff-del"><span class="diff-ln"> 66</span>-    if (all_bf16) {</span>
+<span class="diff-line diff-del"><span class="diff-ln"> 67</span>-      Buffer all = d.alloc(n_el * 2 * (size_t)cfg_.n_layers, &quot;gate_inp_bf16&quot;);</span>
+<span class="diff-line diff-del"><span class="diff-ln"> 68</span>-  for (int l = 0; l &lt; cfg_.n_layers; l++) {</span>
+<span class="diff-line diff-add"><span class="diff-ln"> 69</span>+    if (pack_f32) {</span>
+<span class="diff-line diff-add"><span class="diff-ln"> 70</span>+      Buffer all = d.alloc(n_el * 2 * f32_layers.size(), &quot;gate_inp_bf16&quot;);</span>
+<span class="diff-line diff-add"><span class="diff-ln"> 71</span>+      for (size_t idx = 0; idx &lt; f32_layers.size(); idx++) {</span>
+<span class="diff-line diff-add"><span class="diff-ln"> 72</span>+        int l = f32_layers[idx];</span>
+<span class="diff-line diff-ctx"><span class="diff-ln"> 73</span>         const uint32_t* src = (const uint32_t*)P.L[l].gate_inp.b.cpu();</span>
+<span class="diff-line diff-del"><span class="diff-ln"> 74</span>-        uint16_t* dst = (uint16_t*)all.cpu() + (size_t)l * n_el;</span>
+<span class="diff-line diff-add"><span class="diff-ln"> 75</span>+        uint16_t* dst = (uint16_t*)all.cpu() + idx * n_el;</span>
+<span class="diff-line diff-ctx"><span class="diff-ln"> 76</span>         for (size_t i = 0; i &lt; n_el; i++) dst[i] = (uint16_t)(src[i] &gt;&gt; 16);</span>
+<span class="diff-line diff-del"><span class="diff-ln"> 77</span>-        P.L[l].gate_inp_bf16 = all.sub((size_t)l * n_el * 2, n_el * 2);</span>
+<span class="diff-line diff-add"><span class="diff-ln"> 78</span>+        P.L[l].gate_inp_bf16 = all.sub(idx * n_el * 2, n_el * 2);</span>
+<span class="diff-line diff-ctx"><span class="diff-ln"> 79</span>       }</span>
+<span class="diff-line diff-ctx"><span class="diff-ln"> 80</span>     }</span>
+<span class="diff-line diff-ctx"><span class="diff-ln"> 81</span>   }</span>
+<span class="diff-line diff-hunk"><span class="diff-ln"> 82</span>@@ -220,11 +234,23 @@ static void linear(Enc&amp; e, const W&amp; w, const Buffer&amp; x, const Buffer&amp; y, int n,</span>
+<span class="diff-line diff-ctx"><span class="diff-ln"> 83</span>     Buffer all = d.alloc(rb * R * cfg_.n_layers, &quot;pred_w&quot;);</span>
+<span class="diff-line diff-ctx"><span class="diff-ln"> 84</span>     P.pred_w.resize(cfg_.n_layers);</span>
+<span class="diff-line diff-ctx"><span class="diff-ln"> 85</span>     for (int l = 0; l &lt; cfg_.n_layers; l++) {</span>
+<span class="diff-line diff-del"><span class="diff-ln"> 86</span>-      const float* src = (const float*)P.L[l].gate_inp.b.cpu();</span>
+<span class="diff-line diff-add"><span class="diff-ln"> 87</span>+      const bool is_bf16 = P.L[l].gate_inp.t == QType::BF16;</span>
+<span class="diff-line diff-add"><span class="diff-ln"> 88</span>+      const float* src_f32 = is_bf16 ? nullptr : (const float*)P.L[l].gate_inp.b.cpu();</span>
+<span class="diff-line diff-add"><span class="diff-ln"> 89</span>+      const uint16_t* src_bf16 = is_bf16 ? (const uint16_t*)P.L[l].gate_inp.b.cpu() : nullptr;</span>
+<span class="diff-line diff-ctx"><span class="diff-ln"> 90</span>       uint8_t* dst = (uint8_t*)all.cpu() + (size_t)l * rb * R;</span>
+<span class="diff-line diff-add"><span class="diff-ln"> 91</span>+      float x_bf16[32];</span>
+<span class="diff-line diff-ctx"><span class="diff-ln"> 92</span>       for (int r = 0; r &lt; R; r++)</span>
+<span class="diff-line diff-ctx"><span class="diff-ln"> 93</span>         for (int b = 0; b &lt; nb; b++) {</span>
+<span class="diff-line diff-del"><span class="diff-ln"> 94</span>-          const float* x = src + (size_t)r * C + b * 32;</span>
+<span class="diff-line diff-add"><span class="diff-ln"> 95</span>+          const size_t off = (size_t)r * C + b * 32;</span>
+<span class="diff-line diff-add"><span class="diff-ln"> 96</span>+          const float* x = x_bf16;</span>
+<span class="diff-line diff-add"><span class="diff-ln"> 97</span>+          if (is_bf16) {</span>
+<span class="diff-line diff-add"><span class="diff-ln"> 98</span>+            for (int i = 0; i &lt; 32; i++) {</span>
+<span class="diff-line diff-add"><span class="diff-ln"> 99</span>+              uint32_t u = (uint32_t)src_bf16[off + i] &lt;&lt; 16;</span>
+<span class="diff-line diff-add"><span class="diff-ln">100</span>+              memcpy(&amp;x_bf16[i], &amp;u, 4);</span>
+<span class="diff-line diff-add"><span class="diff-ln">101</span>+            }</span>
+<span class="diff-line diff-add"><span class="diff-ln">102</span>+          } else {</span>
+<span class="diff-line diff-add"><span class="diff-ln">103</span>+            x = src_f32 + off;</span>
+<span class="diff-line diff-add"><span class="diff-ln">104</span>+          }</span>
+<span class="diff-line diff-ctx"><span class="diff-ln">105</span>           float amax = 0; for (int i = 0; i &lt; 32; i++) amax = std::max(amax, std::fabs(x[i]));</span>
+<span class="diff-line diff-ctx"><span class="diff-ln">106</span>           uint8_t* blk = dst + (size_t)r * rb + (size_t)b * bb;</span>
+<span class="diff-line diff-ctx"><span class="diff-ln">107</span>           if (pred_q4) {</span>
+<span class="diff-line diff-hunk"><span class="diff-ln">108</span>@@ -756,7 +782,7 @@ static void linear(Enc&amp; e, const W&amp; w, const Buffer&amp; x, const Buffer&amp; y, int n,</span>
+<span class="diff-line diff-ctx"><span class="diff-ln">109</span>     }</span>
+<span class="diff-line diff-ctx"><span class="diff-ln">110</span>     // ---- router ----</span>
+<span class="diff-line diff-ctx"><span class="diff-ln">111</span>     if (dec) {</span>
+<span class="diff-line diff-del"><span class="diff-ln">112</span>-      const bool bf16 = (bool)L.gate_inp_bf16;</span>
+<span class="diff-line diff-add"><span class="diff-ln">113</span>+      const bool bf16 = (L.gate_inp.t == QType::BF16) || (bool)L.gate_inp_bf16;</span>
+<span class="diff-line diff-ctx"><span class="diff-ln">114</span>       arch::encode_router_fused(E, P.x, bf16 ? L.gate_inp_bf16 : L.gate_inp.b, L.bias.b, P.rids, P.rw, P.asc, bf16);</span>
+<span class="diff-line diff-ctx"><span class="diff-ln">115</span>       // next-layer expert prediction: layer l+1&#x27;s router applied to this layer&#x27;s (normed) FFN input</span>
+<span class="diff-line diff-ctx"><span class="diff-ln">116</span>       // (logits only; the CPU picks the top pred_k by score+bias after the router handoff)</span>
+<span class="diff-line diff-hunk"><span class="diff-ln">117</span>@@ -1704,7 +1730,7 @@ static inline float argmax_chunk_margin(const float* sample_part, int row) {</span>
+<span class="diff-line diff-ctx"><span class="diff-ln">118</span>         a.n = n; a.row_splits = 2; a.exact_verify = true; arch::encode_hc_step(es, a, P.asc); es.barrier();</span>
+<span class="diff-line diff-ctx"><span class="diff-ln">119</span>       });</span>
+<span class="diff-line diff-ctx"><span class="diff-ln">120</span>       run_s(9, [&amp;](Enc&amp; es) {</span>
+<span class="diff-line diff-del"><span class="diff-ln">121</span>-        const bool bf16 = use_bf16_router &amp;&amp; (bool)L.gate_inp_bf16;</span>
+<span class="diff-line diff-add"><span class="diff-ln">122</span>+        const bool bf16 = (L.gate_inp.t == QType::BF16) || (use_bf16_router &amp;&amp; (bool)L.gate_inp_bf16);</span>
+<span class="diff-line diff-ctx"><span class="diff-ln">123</span>         arch::encode_router_fused_n(es, V.x, bf16 ? L.gate_inp_bf16 : L.gate_inp.b, L.bias.b, V.rids, V.rw, n, P.asc, bf16);</span>
+<span class="diff-line diff-ctx"><span class="diff-ln">124</span>         if (pred_on &amp;&amp; l + 1 &lt; cfg_.n_layers &amp;&amp; !P.pred_w.empty()) {</span>
+<span class="diff-line diff-ctx"><span class="diff-ln">125</span>           const W&amp; pg = P.pred_w[l + 1];</span>
+<span class="diff-line diff-hunk"><span class="diff-ln">126</span>@@ -1916,7 +1942,7 @@ static inline float argmax_chunk_margin(const float* sample_part, int row) {</span>
+<span class="diff-line diff-ctx"><span class="diff-ln">127</span> </span>
+<span class="diff-line diff-ctx"><span class="diff-ln">128</span>     // ---- router + next-layer prediction ----</span>
+<span class="diff-line diff-ctx"><span class="diff-ln">129</span>     if (true) {</span>
+<span class="diff-line diff-del"><span class="diff-ln">130</span>-      const bool bf16 = use_bf16_router &amp;&amp; (bool)L.gate_inp_bf16;</span>
+<span class="diff-line diff-add"><span class="diff-ln">131</span>+      const bool bf16 = (L.gate_inp.t == QType::BF16) || (use_bf16_router &amp;&amp; (bool)L.gate_inp_bf16);</span>
+<span class="diff-line diff-ctx"><span class="diff-ln">132</span>       arch::encode_router_fused_n(e, V.x, bf16 ? L.gate_inp_bf16 : L.gate_inp.b, L.bias.b, V.rids, V.rw, n, P.asc, bf16);</span>
+<span class="diff-line diff-ctx"><span class="diff-ln">133</span>       if (pred_on &amp;&amp; l + 1 &lt; cfg_.n_layers &amp;&amp; !P.pred_w.empty()) {</span>
+<span class="diff-line diff-ctx"><span class="diff-ln">134</span>         const W&amp; pg = P.pred_w[l + 1];</span></div>
+              <textarea id="patch-raw" hidden>diff --git a/src/model/dec_layer.hpp b/src/model/dec_layer.hpp
+index 8af4cf6..721ad96 100644
+--- a/src/model/dec_layer.hpp
++++ b/src/model/dec_layer.hpp
+@@ -23,7 +23,7 @@ struct LayerW {
+   W attn_norm, ffn_norm, q_a, q_a_norm, q_b, kv, kv_norm, o_a, o_b, sinks;
+   W c_kv, c_gate, c_norm, idx_qb, idx_proj, idx_k, idx_knorm;
+   W gate_inp, bias;
+-  Buffer gate_inp_bf16;  // optional bit-exact BF16 copy of gate_inp (when low 16 bits of all F32 weights are 0)
++  Buffer gate_inp_bf16;  // optional bit-exact BF16 view/copy of gate_inp (native BF16 or F32 with zero low 16 bits)
+   W sh_gate, sh_up, sh_down;
+   W hc_attn_fn, hc_attn_scale, hc_attn_base, hc_ffn_fn, hc_ffn_scale, hc_ffn_base;
+   W engram_kv, engram_gate;
+diff --git a/src/model/dec_layer.mm b/src/model/dec_layer.mm
+index f6caa08..3cadf28 100644
+--- a/src/model/dec_layer.mm
++++ b/src/model/dec_layer.mm
+@@ -271,7 +271,7 @@ void encode_dec_attn_side(Enc&amp; e, DecCtx&amp; c, int l, int pos, bool skip_tail_bar,
+   // ---- router (+ next-layer expert prediction: logits only) ----
+   if (!sk(c, kSkipRouter)) {
+     static const bool use_bf16 = !getenv(&quot;MACSEEK_ROUTER_BF16&quot;) || atoi(getenv(&quot;MACSEEK_ROUTER_BF16&quot;)) != 0;
+-    const bool bf16 = use_bf16 &amp;&amp; (bool)L.gate_inp_bf16;
++    const bool bf16 = (L.gate_inp.t == QType::BF16) || (use_bf16 &amp;&amp; (bool)L.gate_inp_bf16);
+     arch::encode_router_fused(e, B.x, bf16 ? L.gate_inp_bf16 : L.gate_inp.b, L.bias.b, B.rids, B.rw, asc, bf16);
+   }
+   if (o.pred_on &amp;&amp; !sk(c, kSkipPred))
+diff --git a/src/model/ds41.mm b/src/model/ds41.mm
+index 25b2b01..925582a 100644
+--- a/src/model/ds41.mm
++++ b/src/model/ds41.mm
+@@ -190,25 +190,39 @@ static void linear(Enc&amp; e, const W&amp; w, const Buffer&amp; x, const Buffer&amp; y, int n,
+   }
+   P.out_norm = wt(*w_, &quot;output_norm.weight&quot;);
+   P.head = wt(*w_, &quot;output.weight&quot;);
+-  {  // Bit-exact BF16 router weights (halves 315 MB/tok DRAM reads when low 16 bits of every F32 weight are 0)
++  {  // Bit-exact BF16 router weights (halves 315 MB/tok DRAM reads when native BF16 or low 16 bits of F32 are 0)
+     const size_t n_el = 384ull * 5120ull;
+-    bool all_bf16 = !getenv(&quot;MACSEEK_ROUTER_BF16&quot;) || atoi(getenv(&quot;MACSEEK_ROUTER_BF16&quot;)) != 0;
+-    for (int l = 0; l &lt; cfg_.n_layers &amp;&amp; all_bf16; l++) {
+-      if (P.L[l].gate_inp.t != QType::F32 || P.L[l].gate_inp.rows != 384 || P.L[l].gate_inp.cols != 5120) {
+-        all_bf16 = false; break;
++    const bool want_bf16 = !getenv(&quot;MACSEEK_ROUTER_BF16&quot;) || atoi(getenv(&quot;MACSEEK_ROUTER_BF16&quot;)) != 0;
++    std::vector&lt;int&gt; f32_layers;
++    for (int l = 0; l &lt; cfg_.n_layers; l++) {
++      const W&amp; gw = P.L[l].gate_inp;
++      if (gw.rows != 384 || gw.cols != 5120 || (gw.t != QType::F32 &amp;&amp; gw.t != QType::BF16)) {
++        fprintf(stderr, &quot;macseek: layer %d ffn_gate_inp.weight unsupported (type %s rows %d cols %d)\n&quot;, l,
++                q::type_name(gw.t), gw.rows, gw.cols);
++        abort();
++      }
++      if (gw.t == QType::BF16) {
++        P.L[l].gate_inp_bf16 = gw.b;
++      } else {
++        f32_layers.push_back(l);
+       }
++    }
++    bool pack_f32 = want_bf16 &amp;&amp; !f32_layers.empty();
++    for (int l : f32_layers) {
++      if (!pack_f32) break;
+       const uint32_t* src = (const uint32_t*)P.L[l].gate_inp.b.cpu();
+       uint32_t lo = 0;
+       for (size_t i = 0; i &lt; n_el; i++) lo |= (src[i] &amp; 0xFFFFu);
+-      if (lo != 0) all_bf16 = false;
++      if (lo != 0) pack_f32 = false;
+     }
+-    if (all_bf16) {
+-      Buffer all = d.alloc(n_el * 2 * (size_t)cfg_.n_layers, &quot;gate_inp_bf16&quot;);
+-  for (int l = 0; l &lt; cfg_.n_layers; l++) {
++    if (pack_f32) {
++      Buffer all = d.alloc(n_el * 2 * f32_layers.size(), &quot;gate_inp_bf16&quot;);
++      for (size_t idx = 0; idx &lt; f32_layers.size(); idx++) {
++        int l = f32_layers[idx];
+         const uint32_t* src = (const uint32_t*)P.L[l].gate_inp.b.cpu();
+-        uint16_t* dst = (uint16_t*)all.cpu() + (size_t)l * n_el;
++        uint16_t* dst = (uint16_t*)all.cpu() + idx * n_el;
+         for (size_t i = 0; i &lt; n_el; i++) dst[i] = (uint16_t)(src[i] &gt;&gt; 16);
+-        P.L[l].gate_inp_bf16 = all.sub((size_t)l * n_el * 2, n_el * 2);
++        P.L[l].gate_inp_bf16 = all.sub(idx * n_el * 2, n_el * 2);
+       }
+     }
+   }
+@@ -220,11 +234,23 @@ static void linear(Enc&amp; e, const W&amp; w, const Buffer&amp; x, const Buffer&amp; y, int n,
+     Buffer all = d.alloc(rb * R * cfg_.n_layers, &quot;pred_w&quot;);
+     P.pred_w.resize(cfg_.n_layers);
+     for (int l = 0; l &lt; cfg_.n_layers; l++) {
+-      const float* src = (const float*)P.L[l].gate_inp.b.cpu();
++      const bool is_bf16 = P.L[l].gate_inp.t == QType::BF16;
++      const float* src_f32 = is_bf16 ? nullptr : (const float*)P.L[l].gate_inp.b.cpu();
++      const uint16_t* src_bf16 = is_bf16 ? (const uint16_t*)P.L[l].gate_inp.b.cpu() : nullptr;
+       uint8_t* dst = (uint8_t*)all.cpu() + (size_t)l * rb * R;
++      float x_bf16[32];
+       for (int r = 0; r &lt; R; r++)
+         for (int b = 0; b &lt; nb; b++) {
+-          const float* x = src + (size_t)r * C + b * 32;
++          const size_t off = (size_t)r * C + b * 32;
++          const float* x = x_bf16;
++          if (is_bf16) {
++            for (int i = 0; i &lt; 32; i++) {
++              uint32_t u = (uint32_t)src_bf16[off + i] &lt;&lt; 16;
++              memcpy(&amp;x_bf16[i], &amp;u, 4);
++            }
++          } else {
++            x = src_f32 + off;
++          }
+           float amax = 0; for (int i = 0; i &lt; 32; i++) amax = std::max(amax, std::fabs(x[i]));
+           uint8_t* blk = dst + (size_t)r * rb + (size_t)b * bb;
+           if (pred_q4) {
+@@ -756,7 +782,7 @@ static void linear(Enc&amp; e, const W&amp; w, const Buffer&amp; x, const Buffer&amp; y, int n,
+     }
+     // ---- router ----
+     if (dec) {
+-      const bool bf16 = (bool)L.gate_inp_bf16;
++      const bool bf16 = (L.gate_inp.t == QType::BF16) || (bool)L.gate_inp_bf16;
+       arch::encode_router_fused(E, P.x, bf16 ? L.gate_inp_bf16 : L.gate_inp.b, L.bias.b, P.rids, P.rw, P.asc, bf16);
+       // next-layer expert prediction: layer l+1&#x27;s router applied to this layer&#x27;s (normed) FFN input
+       // (logits only; the CPU picks the top pred_k by score+bias after the router handoff)
+@@ -1704,7 +1730,7 @@ static inline float argmax_chunk_margin(const float* sample_part, int row) {
+         a.n = n; a.row_splits = 2; a.exact_verify = true; arch::encode_hc_step(es, a, P.asc); es.barrier();
+       });
+       run_s(9, [&amp;](Enc&amp; es) {
+-        const bool bf16 = use_bf16_router &amp;&amp; (bool)L.gate_inp_bf16;
++        const bool bf16 = (L.gate_inp.t == QType::BF16) || (use_bf16_router &amp;&amp; (bool)L.gate_inp_bf16);
+         arch::encode_router_fused_n(es, V.x, bf16 ? L.gate_inp_bf16 : L.gate_inp.b, L.bias.b, V.rids, V.rw, n, P.asc, bf16);
+         if (pred_on &amp;&amp; l + 1 &lt; cfg_.n_layers &amp;&amp; !P.pred_w.empty()) {
+           const W&amp; pg = P.pred_w[l + 1];
+@@ -1916,7 +1942,7 @@ static inline float argmax_chunk_margin(const float* sample_part, int row) {
+ 
+     // ---- router + next-layer prediction ----
+     if (true) {
+-      const bool bf16 = use_bf16_router &amp;&amp; (bool)L.gate_inp_bf16;
++      const bool bf16 = (L.gate_inp.t == QType::BF16) || (use_bf16_router &amp;&amp; (bool)L.gate_inp_bf16);
+       arch::encode_router_fused_n(e, V.x, bf16 ? L.gate_inp_bf16 : L.gate_inp.b, L.bias.b, V.rids, V.rw, n, P.asc, bf16);
+       if (pred_on &amp;&amp; l + 1 &lt; cfg_.n_layers &amp;&amp; !P.pred_w.empty()) {
+         const W&amp; pg = P.pred_w[l + 1];
+</textarea>
+            </div>
           </div>
         </div>
       </details>
@@ -1668,36 +2202,40 @@ Q20
       pBar.style.width = Math.min(100, Math.max(0, pct)) + "%";
     }, { passive: true });
 
-    // Copy 20Q exam button (with fallback)
-    const copyBtn = document.getElementById("copy-exam-btn");
-    const examPre = document.getElementById("exam-text");
-    copyBtn.addEventListener("click", () => {
-      const text = examPre.textContent;
-      function ok() {
-        const orig = copyBtn.textContent;
-        copyBtn.textContent = "✅ 已複製完整 20 題！";
-        copyBtn.classList.add("copied");
-        setTimeout(() => {
-          copyBtn.textContent = orig;
-          copyBtn.classList.remove("copied");
-        }, 2000);
-      }
-      function fallback() {
-        const ta = document.createElement("textarea");
-        ta.value = text;
-        ta.style.position = "fixed";
-        ta.style.opacity = "0";
-        document.body.appendChild(ta);
-        ta.select();
-        try { document.execCommand("copy"); ok(); } catch (e) {}
-        document.body.removeChild(ta);
-      }
-      if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(text).then(ok).catch(fallback);
-      } else {
-        fallback();
-      }
-    });
+    // Copy helper (with textarea fallback)
+    function bindCopyBtn(btnId, textGetter, okLabel) {
+      const btn = document.getElementById(btnId);
+      if (!btn) return;
+      btn.addEventListener("click", () => {
+        const text = textGetter();
+        function ok() {
+          const orig = btn.textContent;
+          btn.textContent = okLabel;
+          btn.classList.add("copied");
+          setTimeout(() => {
+            btn.textContent = orig;
+            btn.classList.remove("copied");
+          }, 2000);
+        }
+        function fallback() {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand("copy"); ok(); } catch (e) {}
+          document.body.removeChild(ta);
+        }
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(ok).catch(fallback);
+        } else {
+          fallback();
+        }
+      });
+    }
+    bindCopyBtn("copy-exam-btn", () => document.getElementById("exam-text").textContent, "✅ 已複製完整 20 題！");
+    bindCopyBtn("copy-patch-btn", () => document.getElementById("patch-raw").value, "✅ 已複製 Patch！");
   </script>
 </body>
 </html>
