@@ -978,9 +978,10 @@
 
         <article class="bento-card span-2" style="--accent: var(--coral);">
           <span class="bento-num">DISCOVERY 03 · 真實翻車解剖</span>
-          <h3>本來要查 <code>F06 / F07R</code>，2-bit 模型卻吐出 <code class="tok tok-coral">read_doc("F的衣服")</code>！（聊天沒差，工作炸裂）</h3>
-          <p>為了打破開源版 <strong>MacSeek</strong> 在 <code class="tok">temp=0</code> 卡死、我們把回答調「活潑一點（<code class="tok tok-gold">temp=0.6</code>）」，結果它第 1 輪竟去翻不存在的文件——<strong>「F 的衣服」</strong>！聊天多一個怪字笑笑就算了，但叫系統開檔、寫程式（同批複測 Python 也冒出怪字 <code class="tok tok-coral">frontiers</code> 直接語法報錯），差一個字就整支炸掉。</p>
-          <p>元凶是 <strong>2-bit 壓縮讓 <code class="tok">129K 詞表</code> 尾巴長出毛邊</strong>（俄文、越南文、怪詞都浮進抽籤箱），偏偏開源引擎預設 <code class="tok tok-coral">top_p=1.0</code> 濾網全關裸奔，回答一放鬆就抽歪。<strong>全部考試常發生嗎？不會！</strong> 穩健的 <strong>Magnitude</strong> 整場 20 題零出包——只有「2-bit＋調活潑＋沒開濾網」同時撞上才會爆發，開好 <code class="tok tok-emerald">top_p=0.9</code> 或 <code class="tok tok-emerald">min_p=0.05</code> 就能避開。</p>
+          <h3>本來要查 <code>F06 / F07R</code>，卻吐出「<code class="tok tok-coral">F 的衣服</code>」！（聊天沒差，工作直接炸裂）</h3>
+          <p>明明題目給的是財報檔 <strong><code>F06</code>、<code>F07R</code></strong>，為了打破開源引擎卡死、把回答調「活潑一點」（<code class="tok tok-gold">temp=0.6</code>），結果模型竟張口要去翻一份不存在的文件——<strong>「F 的衣服」</strong>！</p>
+          <p>平常聊天多出一個怪詞笑笑就算了，但在<strong>叫系統開檔、寫程式</strong>這種「差一個字就報錯」的現場直接致命（同批複測寫 Python 時也莫名多塞一個英文單字，整支程式直接語法報錯）。原因很簡單：極限壓縮到 <strong>2-bit</strong> 後，字卡箱底的怪詞（「的衣服」、俄文、越南文）變得容易浮出來，偏偏這套開源引擎預設沒裝濾網（<code class="tok tok-coral">top_p=1.0</code>），回答一放鬆就抽歪。</p>
+          <p><strong>全部考試常發生嗎？不會！</strong> 穩健的 <strong>Magnitude</strong> 整場 20 題都沒出包，只有「<strong>2-bit 壓縮＋把回答調活潑＋沒開濾網</strong>」三個條件同時撞上才會爆發——只要把濾網打開（<code class="tok tok-emerald">top_p=0.9</code> 或 <code class="tok tok-emerald">min_p=0.05</code>）就能輕鬆避開。</p>
         </article>
 
         <article class="bento-card" style="--accent: var(--violet);">
