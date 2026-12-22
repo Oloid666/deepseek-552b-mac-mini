@@ -1,0 +1,1702 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>把 552B 藍色大肥魚硬塞進 64G Mac mini，真的能省下一千萬？｜歐藤島輝 Oloid Lab</title>
+<meta name="description" content="歐藤島輝 Oloid Lab 實測特輯：64GB Mac mini M5 Pro 靠 2-bit 量化＋SSD 專家串流硬跑 DeepSeek 552B MoE，對決 Qwen 35B/27B/9B 與 Gemini 4！">
+<link rel="icon" href="./assets/oloid-avatar.png" type="image/png">
+<meta property="og:title" content="把 552B 藍色大肥魚硬塞進 64G Mac mini，真的能省下一千萬？">
+<meta property="og:description" content="6 組選手 100 分制總榜、翻車名場面原文對比、買機速查表與完整 20 題純題本一鍵複製。">
+<meta property="og:image" content="./assets/hero-dafeiyu.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #07101c;
+    --bg-soft: #0c1726;
+    --surface: #111f33;
+    --surface-2: #16263d;
+    --surface-glass: rgba(7, 16, 28, 0.84);
+    --border: rgba(130, 178, 224, 0.16);
+    --border-strong: rgba(130, 178, 224, 0.30);
+    --text: #eaf2fb;
+    --text-soft: #b6c8dc;
+    --text-muted: #7f97b2;
+    --cyan: #5ad2ff;
+    --gold: #f2c97d;
+    --emerald: #22d396;
+    --sky: #38bdf8;
+    --amber: #f59e0b;
+    --coral: #fb7185;
+    --violet: #a78bfa;
+    --slate: #94a3b8;
+    --code-bg: #0a1320;
+    --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    --pill-bg: rgba(90, 210, 255, 0.12);
+    --pill-border: rgba(90, 210, 255, 0.32);
+    --pill-text: #8ce1ff;
+  }
+
+  [data-theme="light"] {
+    --bg: #f6f3ec;
+    --bg-soft: #ede8dc;
+    --surface: #fffdf8;
+    --surface-2: #f4f0e6;
+    --surface-glass: rgba(246, 243, 236, 0.88);
+    --border: rgba(18, 34, 56, 0.11);
+    --border-strong: rgba(18, 34, 56, 0.22);
+    --text: #162232;
+    --text-soft: #3a4c63;
+    --text-muted: #66798f;
+    --cyan: #0284c7;
+    --gold: #b47812;
+    --emerald: #059669;
+    --sky: #0284c7;
+    --amber: #d97706;
+    --coral: #e11d48;
+    --violet: #7c3aed;
+    --slate: #64748b;
+    --code-bg: #111b2a;
+    --shadow: 0 14px 36px rgba(18, 34, 56, 0.10);
+    --pill-bg: rgba(2, 132, 199, 0.10);
+    --pill-border: rgba(2, 132, 199, 0.26);
+    --pill-text: #0369a1;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Noto Sans TC", "PingFang TC", -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.78;
+    font-size: 16.5px;
+    -webkit-font-smoothing: antialiased;
+    background-image:
+      radial-gradient(ellipse 900px 480px at 12% -6%, rgba(90, 210, 255, 0.10), transparent 65%),
+      radial-gradient(ellipse 760px 420px at 90% 4%, rgba(242, 201, 125, 0.08), transparent 60%);
+  }
+  [data-theme="light"] body {
+    background-image:
+      radial-gradient(ellipse 900px 480px at 12% -6%, rgba(2, 132, 199, 0.06), transparent 65%),
+      radial-gradient(ellipse 760px 420px at 90% 4%, rgba(180, 120, 18, 0.06), transparent 60%);
+  }
+
+  a { color: var(--cyan); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* Reading Progress Bar */
+  #progress-bar {
+    position: fixed;
+    top: 0; left: 0;
+    height: 3px;
+    width: 0%;
+    z-index: 999;
+    background: linear-gradient(90deg, #38bdf8, #22d396, #f2c97d);
+    box-shadow: 0 0 12px rgba(90, 210, 255, 0.65);
+    transition: width 0.08s linear;
+  }
+
+  /* Sticky Masthead */
+  .masthead {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    background: var(--surface-glass);
+    border-bottom: 1px solid var(--border);
+  }
+  .masthead-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text);
+    font-weight: 800;
+    font-size: 15px;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+  .brand:hover { text-decoration: none; }
+  .brand img {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1.5px solid rgba(90, 210, 255, 0.45);
+  }
+  .brand .handle {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 12px;
+    color: var(--gold);
+    font-weight: 600;
+    margin-left: 4px;
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 13.5px;
+    font-weight: 600;
+  }
+  .nav-links a { color: var(--text-soft); white-space: nowrap; }
+  .nav-links a:hover { color: var(--cyan); text-decoration: none; }
+  .theme-btn {
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--text);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: transform 0.15s ease, border-color 0.2s ease;
+  }
+  .theme-btn:hover { border-color: var(--cyan); transform: translateY(-1px); }
+
+  /* Layout Container */
+  .container {
+    max-width: 1060px;
+    margin: 0 auto;
+    padding: 0 20px 80px;
+  }
+
+  /* Tech Code Pill */
+  code.tok {
+    font-family: "JetBrains Mono", "SF Mono", monospace;
+    font-size: 0.86em;
+    padding: 1px 7px;
+    border-radius: 6px;
+    background: var(--pill-bg);
+    border: 1px solid var(--pill-border);
+    color: var(--pill-text);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  code.tok-gold {
+    background: rgba(242, 201, 125, 0.13);
+    border-color: rgba(242, 201, 125, 0.36);
+    color: var(--gold);
+  }
+  code.tok-coral {
+    background: rgba(251, 113, 133, 0.13);
+    border-color: rgba(251, 113, 133, 0.36);
+    color: var(--coral);
+  }
+  code.tok-emerald {
+    background: rgba(34, 211, 150, 0.13);
+    border-color: rgba(34, 211, 150, 0.36);
+    color: var(--emerald);
+  }
+
+  /* Hero Section */
+  .hero {
+    padding: 46px 0 36px;
+  }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 14px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, rgba(90, 210, 255, 0.14), rgba(242, 201, 125, 0.14));
+    border: 1px solid rgba(90, 210, 255, 0.32);
+    color: var(--cyan);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    margin-bottom: 18px;
+  }
+  .eyebrow .dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--emerald);
+    box-shadow: 0 0 8px var(--emerald);
+  }
+  h1.hero-title {
+    font-family: "Noto Serif TC", "PingFang TC", serif;
+    font-size: clamp(1.72rem, 4.4vw, 3.35rem);
+    line-height: 1.24;
+    font-weight: 900;
+    letter-spacing: -0.01em;
+    margin-bottom: 18px;
+  }
+  h1.hero-title .grad {
+    background: linear-gradient(95deg, #5ad2ff 0%, #22d396 48%, #f2c97d 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  [data-theme="light"] h1.hero-title .grad {
+    background: linear-gradient(95deg, #0284c7 0%, #059669 50%, #b47812 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .hero-deck {
+    font-size: clamp(1rem, 1.45vw, 1.16rem);
+    color: var(--text-soft);
+    max-width: 820px;
+    margin-bottom: 24px;
+    line-height: 1.85;
+  }
+  .hero-deck strong { color: var(--text); }
+  .hero-frame {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid var(--border-strong);
+    box-shadow: var(--shadow);
+    background: #08121f;
+    margin-bottom: 22px;
+  }
+  .hero-frame img {
+    width: 100%;
+    display: block;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 16px;
+    position: relative;
+    overflow: hidden;
+  }
+  .stat-card::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 0; bottom: 0; width: 4px;
+    background: var(--accent, var(--cyan));
+  }
+  .stat-label { font-size: 12px; color: var(--text-muted); font-weight: 700; letter-spacing: 0.04em; }
+  .stat-val {
+    font-family: "JetBrains Mono", "Noto Sans TC", monospace;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-top: 2px;
+  }
+  .stat-sub { font-size: 12.5px; color: var(--text-soft); margin-top: 2px; }
+
+  .quick-nav {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--cyan);
+    border-radius: 12px;
+    padding: 14px 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 18px;
+    font-size: 14px;
+  }
+  .quick-nav strong { color: var(--cyan); }
+  .quick-nav a {
+    color: var(--text-soft);
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .quick-nav a:hover { color: var(--text); border-color: var(--cyan); text-decoration: none; }
+
+  /* Section Headings */
+  section {
+    padding-top: 52px;
+    scroll-margin-top: 72px;
+  }
+  .sec-kicker {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+  .sec-title {
+    font-family: "Noto Serif TC", "PingFang TC", serif;
+    font-size: clamp(1.55rem, 2.8vw, 2.15rem);
+    font-weight: 900;
+    line-height: 1.3;
+    margin-bottom: 10px;
+  }
+  .sec-desc {
+    color: var(--text-soft);
+    font-size: 15.5px;
+    margin-bottom: 24px;
+  }
+
+  /* 5 Discovery Bento Cards */
+  .bento-5 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+  .bento-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--accent, var(--cyan));
+    border-radius: 16px;
+    padding: 20px 22px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .bento-card.span-2 { grid-column: span 2; }
+  .bento-num {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent, var(--cyan));
+    letter-spacing: 0.1em;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .bento-card h3 {
+    font-size: 1.15rem;
+    font-weight: 800;
+    line-height: 1.45;
+  }
+  .bento-card p {
+    font-size: 14.8px;
+    color: var(--text-soft);
+    line-height: 1.78;
+  }
+  .bento-card p strong { color: var(--text); }
+  .bento-mini-note {
+    margin-top: auto;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    font-size: 13.5px;
+    color: var(--text-soft);
+  }
+
+  /* Interactive Scoreboard */
+  .board-controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .chip-group { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    color: var(--text-soft);
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .chip:hover { border-color: var(--cyan); color: var(--text); }
+  .chip.active {
+    background: linear-gradient(90deg, rgba(90, 210, 255, 0.22), rgba(34, 211, 150, 0.20));
+    border-color: var(--cyan);
+    color: var(--text);
+  }
+  .board-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .board-head, .board-row {
+    display: grid;
+    grid-template-columns: 240px 190px 150px 1fr;
+    gap: 16px;
+    align-items: center;
+    padding: 15px 20px;
+  }
+  .board-head {
+    background: var(--surface-2);
+    border-bottom: 1px solid var(--border-strong);
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--text-muted);
+    letter-spacing: 0.06em;
+  }
+  .board-row {
+    border-bottom: 1px solid var(--border);
+    transition: background 0.15s ease;
+  }
+  .board-row:last-child { border-bottom: none; }
+  .board-row:hover { background: rgba(90, 210, 255, 0.05); }
+  .p-name {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 800;
+    font-size: 15px;
+  }
+  .p-emoji { font-size: 22px; flex: 0 0 28px; text-align: center; }
+  .p-sub { font-size: 12px; color: var(--text-muted); font-weight: 500; display: block; }
+  .score-cell {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .score-pill {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 8px;
+    min-width: 58px;
+    text-align: center;
+    color: #07101c;
+    background: var(--c);
+    flex: 0 0 auto;
+  }
+  .score-bar-track {
+    flex: 1;
+    height: 10px;
+    border-radius: 999px;
+    background: rgba(148, 163, 184, 0.18);
+    overflow: hidden;
+  }
+  .score-bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: var(--c);
+    transition: width 0.5s ease;
+  }
+  .ram-cell {
+    font-family: "JetBrains Mono", "Noto Sans TC", monospace;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-soft);
+    white-space: nowrap;
+  }
+  .ram-cell strong { color: var(--text); }
+  .verdict-cell { font-size: 14px; color: var(--text-soft); }
+  .verdict-cell strong { color: var(--text); }
+
+  /* Verdict + CTA Callouts */
+  .callout-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 18px;
+  }
+  .callout {
+    border-radius: 14px;
+    padding: 18px 20px;
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--c, var(--emerald));
+    background: var(--surface);
+    font-size: 14.5px;
+    line-height: 1.72;
+  }
+  .callout-title {
+    font-weight: 800;
+    font-size: 15px;
+    color: var(--c, var(--emerald));
+    margin-bottom: 6px;
+  }
+  .cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 10px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 13.5px;
+    background: linear-gradient(90deg, #ff4e50, #f59e0b);
+    color: #fff;
+    text-decoration: none;
+    box-shadow: 0 6px 18px rgba(245, 158, 11, 0.28);
+  }
+  .cta-btn:hover { text-decoration: none; filter: brightness(1.08); }
+
+  /* Highlight Story Cards */
+  .story-card {
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 18px;
+    padding: 24px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow);
+  }
+  .story-badge {
+    display: inline-block;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--pill-bg);
+    color: var(--pill-text);
+    border: 1px solid var(--pill-border);
+    margin-bottom: 10px;
+  }
+  .story-card h3 {
+    font-family: "Noto Serif TC", "PingFang TC", serif;
+    font-size: 1.32rem;
+    font-weight: 800;
+    margin-bottom: 10px;
+  }
+  .story-premise {
+    padding: 12px 15px;
+    border-radius: 10px;
+    background: var(--surface-2);
+    border-left: 4px solid var(--gold);
+    color: var(--text-soft);
+    font-size: 14.5px;
+    margin-bottom: 16px;
+  }
+  .story-premise strong { color: var(--text); }
+
+  /* Coding Speed Bars */
+  .speed-bars { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+  .sbar-row {
+    display: grid;
+    grid-template-columns: 190px 1fr 110px;
+    gap: 12px;
+    align-items: center;
+    font-size: 13.5px;
+  }
+  .sbar-track { height: 14px; border-radius: 999px; background: rgba(148, 163, 184, 0.16); overflow: hidden; }
+  .sbar-fill { height: 100%; border-radius: 999px; }
+  .sbar-time { font-family: "JetBrains Mono", monospace; font-weight: 700; text-align: right; color: var(--text-soft); }
+
+  /* Side-by-Side Proof Comparison */
+  .proof-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 14px;
+    margin-top: 16px;
+  }
+  .proof-box {
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1.5px solid var(--c);
+    background: var(--code-bg);
+    color: #e6f0fb;
+  }
+  .proof-head {
+    padding: 10px 14px;
+    font-size: 13px;
+    font-weight: 800;
+    color: #07101c;
+    background: var(--c);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .proof-box pre {
+    margin: 0;
+    padding: 14px;
+    font-family: "JetBrains Mono", "Noto Sans TC", monospace;
+    font-size: 12.6px;
+    line-height: 1.65;
+    white-space: pre-wrap;
+    word-break: break-word;
+    color: #dce9f8;
+  }
+  .hl-amber {
+    background: rgba(245, 158, 11, 0.25);
+    color: #fde68a;
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-weight: 700;
+  }
+  .hl-coral {
+    background: rgba(251, 113, 133, 0.24);
+    color: #fecdd3;
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-weight: 700;
+  }
+
+  /* RAM Buying Guide Cards */
+  .ram-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+  .ram-card {
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-top: 4px solid var(--c);
+    border-radius: 16px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .ram-size {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 1.55rem;
+    font-weight: 800;
+    color: var(--c);
+  }
+  .ram-status {
+    display: inline-block;
+    align-self: flex-start;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+  }
+  .ram-card p { font-size: 13.8px; color: var(--text-soft); line-height: 1.65; }
+  .ram-card p strong { color: var(--text); }
+
+  /* Warning Rules Banner */
+  .rules-box {
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.14), rgba(251, 113, 133, 0.08));
+    border: 1.5px solid rgba(245, 158, 11, 0.45);
+    border-radius: 16px;
+    padding: 20px 22px;
+  }
+  .rules-box h3 { color: var(--gold); font-size: 1.08rem; font-weight: 900; margin-bottom: 10px; }
+  .rules-box ol { padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 14.5px; color: var(--text-soft); }
+  .rules-box li strong { color: var(--text); }
+
+  /* Collapsible Drawers */
+  details.drawer {
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 16px;
+    margin-bottom: 18px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  details.drawer > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 18px 22px;
+    font-weight: 800;
+    font-size: 1.05rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--surface-2);
+    transition: background 0.15s ease;
+  }
+  details.drawer > summary::-webkit-details-marker { display: none; }
+  details.drawer > summary::after {
+    content: "展開 ▾";
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--pill-bg);
+    color: var(--pill-text);
+    border: 1px solid var(--pill-border);
+    flex: 0 0 auto;
+    margin-left: 12px;
+  }
+  details.drawer[open] > summary::after { content: "收合 ▴"; }
+  details.drawer > summary:hover { filter: brightness(1.06); }
+  .drawer-body { padding: 20px 22px; }
+
+  /* Engineer Tabs */
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+  }
+  .tab-btn {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--text-soft);
+    padding: 7px 13px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .tab-btn.active {
+    background: var(--cyan);
+    border-color: var(--cyan);
+    color: #07101c;
+  }
+  .tab-panel { display: none; font-size: 14px; color: var(--text-soft); }
+  .tab-panel.active { display: block; }
+  .data-table-wrap { overflow-x: auto; margin: 12px 0; }
+  table.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+    min-width: 580px;
+  }
+  table.data-table th, table.data-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    vertical-align: top;
+  }
+  table.data-table th {
+    background: var(--surface-2);
+    color: var(--text);
+    font-weight: 800;
+    font-size: 12.5px;
+    white-space: nowrap;
+  }
+  table.data-table tr:hover td { background: rgba(90, 210, 255, 0.04); }
+
+  /* 20Q Answer Cards */
+  .qa-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 14px;
+  }
+  .qa-item {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--c, var(--sky));
+    border-radius: 12px;
+    padding: 13px 15px;
+    font-size: 13.6px;
+    line-height: 1.6;
+  }
+  .qa-item .q-tag {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--c, var(--sky));
+    display: block;
+    margin-bottom: 3px;
+  }
+  .qa-item strong { color: var(--text); }
+  .qa-item .q-res { margin-top: 5px; color: var(--text-soft); font-size: 13px; }
+
+  /* Pure 20Q Copy Box */
+  .exam-box {
+    background: var(--code-bg);
+    border: 1.5px solid var(--border-strong);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .exam-toolbar {
+    padding: 14px 20px;
+    background: rgba(22, 38, 61, 0.9);
+    border-bottom: 1px solid rgba(130, 178, 224, 0.22);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .exam-toolbar-title { color: #eaf2fb; font-weight: 800; font-size: 14.5px; }
+  .copy-btn {
+    background: linear-gradient(90deg, #0ea5e9, #22d396);
+    color: #06131f;
+    border: none;
+    padding: 9px 18px;
+    border-radius: 999px;
+    font-size: 13.5px;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(34, 211, 150, 0.26);
+    transition: transform 0.12s ease;
+  }
+  .copy-btn:hover { transform: translateY(-1px); }
+  .copy-btn.copied { background: linear-gradient(90deg, #22d396, #f2c97d); }
+  .exam-pre {
+    margin: 0;
+    padding: 18px 20px;
+    max-height: 480px;
+    overflow: auto;
+    font-family: "JetBrains Mono", "Noto Sans TC", monospace;
+    font-size: 12.6px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    word-break: break-word;
+    color: #dce8f5;
+  }
+
+  /* Footer */
+  footer {
+    margin-top: 56px;
+    padding-top: 26px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    font-size: 13.5px;
+    color: var(--text-muted);
+  }
+  .foot-links { display: flex; flex-wrap: wrap; gap: 16px; font-weight: 700; }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .hero-stats { grid-template-columns: repeat(2, 1fr); }
+    .ram-grid { grid-template-columns: repeat(2, 1fr); }
+    .board-head, .board-row { grid-template-columns: 200px 150px 130px 1fr; padding: 13px 14px; gap: 10px; }
+    .proof-grid, .callout-grid, .qa-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+  }
+  @media (max-width: 680px) {
+    .container { padding: 0 14px 60px; }
+    h1.hero-title { font-size: 1.72rem; }
+    .hero-frame { margin-bottom: 16px; }
+    .bento-5 { grid-template-columns: 1fr; }
+    .bento-card.span-2 { grid-column: span 1; }
+    .ram-grid { grid-template-columns: 1fr; }
+    .board-head { display: none; }
+    .board-row {
+      grid-template-columns: 1fr;
+      gap: 8px;
+      padding: 15px 16px;
+    }
+    .sbar-row { grid-template-columns: 130px 1fr 78px; font-size: 12.5px; }
+    .brand .handle { display: none; }
+  }
+</style>
+</head>
+<body>
+  <div id="progress-bar"></div>
+
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a class="brand" href="#top">
+        <img src="./assets/oloid-avatar.png" alt="Oloid Lab">
+        <span>歐藤島輝 Oloid Lab</span>
+        <span class="handle">@Oloid1664</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#findings">5 大發現</a>
+        <a href="#scoreboard">總成績單</a>
+        <a href="#stories">爆笑考題</a>
+        <a href="#buying">買機速查</a>
+        <a href="#exam">複製 20 題</a>
+      </nav>
+      <button id="theme-toggle" class="theme-btn" type="button">☀️ 淺色雜誌</button>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <!-- HERO -->
+    <section class="hero" style="padding-top:34px;">
+      <div class="eyebrow"><span class="dot"></span>OLOID LAB 特輯 · v8.3 實測配套 · 2026-12</div>
+      <h1 class="hero-title">把 <span class="grad">552B 藍色大肥魚</span> <span style="white-space:nowrap;">硬塞進</span><br>64G Mac mini，真的能省下一千萬？</h1>
+      <p class="hero-deck">
+        以前要進機房、花台幣<strong>兩千萬起跳（雙機 8×H200）</strong>才養得起的 <strong>DeepSeek V4.1 Flash（552B MoE＋196B Engram）</strong>，現在靠 <code class="tok">2-bit 量化 ~249GB</code> ＋ <code class="tok tok-emerald">SSD 專家串流</code>——白話講就是把硬碟當書架、要哪頁翻哪頁——居然真的硬塞進一台 <strong>6～8 萬元的 Mac mini M5 Pro 64GB</strong> 離線思考解題！這頁把 <strong>20 題魔鬼考卷、6 組選手盲審成績單、真實翻車原文與工程參數</strong>一次攤開，工程詞跟笑點貫穿，<strong>外行看熱鬧、內行看門道</strong>。
+      </p>
+
+      <div class="hero-frame">
+        <img src="./assets/hero-dafeiyu.jpg" alt="藍色大肥魚塞進本地 Mac mini 64GB，省下一千萬？">
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat-card" style="--accent: var(--cyan);">
+          <div class="stat-label">實測主機</div>
+          <div class="stat-val">64GB M5 Pro</div>
+          <div class="stat-sub">約台幣 6～8 萬桌上型</div>
+        </div>
+        <div class="stat-card" style="--accent: var(--gold);">
+          <div class="stat-label">實戰考卷</div>
+          <div class="stat-val">20 題魔鬼題</div>
+          <div class="stat-sub">6 組選手全匿名盲改</div>
+        </div>
+        <div class="stat-card" style="--accent: var(--emerald);">
+          <div class="stat-label">SSD 壽命實測</div>
+          <div class="stat-val">讀 16.1 TB</div>
+          <div class="stat-sub">只寫 1.62 GB・翻書不傷書</div>
+        </div>
+        <div class="stat-card" style="--accent: var(--coral);">
+          <div class="stat-label">本地最強雙星</div>
+          <div class="stat-val">76.4 vs 70.8</div>
+          <div class="stat-sub">552B 奪冠・35B 深度題平手</div>
+        </div>
+      </div>
+
+      <div class="quick-nav">
+        <strong>🧭 閱讀導覽：</strong>
+        <a href="#findings">🟢 5 大發現</a>
+        <a href="#scoreboard">🏆 100 分總榜</a>
+        <a href="#stories">🟡 爆笑原文對比</a>
+        <a href="#buying">💰 買機速查＋防雷</a>
+        <a href="#eng-drawer">🔧 工程師專區</a>
+        <a href="#exam">📝 一鍵複製 20 題</a>
+      </div>
+    </section>
+
+    <!-- SECTION 1: 5 DISCOVERIES -->
+    <section id="findings">
+      <div class="sec-kicker">01 · KEY FINDINGS</div>
+      <h2 class="sec-title">這場考試最荒謬、也最真實的 5 個發現</h2>
+      <p class="sec-desc">用真實工程數據搭上白話比喻，3 分鐘抓完這輪 10 分 53 秒評測的精華。</p>
+
+      <div class="bento-5">
+        <article class="bento-card" style="--accent: var(--emerald);">
+          <span class="bento-num">DISCOVERY 01 · SSD 串流破關</span>
+          <h3>「1.1 TB → 249 GB → 64 GB」真的跑通了，而且不傷 SSD 壽命</h3>
+          <p>靠 <code class="tok tok-emerald">IQ2_XXS 2-bit</code> 極限壓縮＋<strong>SSD 專家串流</strong>（Magnitude / MacSeek），64G Mac mini 真的扛得動 552B。20 題下來狂讀了 <strong>16.1 TB</strong>，但真正寫入只有 <strong>1.62 GB</strong>（TBW 幾乎沒動）。</p>
+          <div class="bento-mini-note">📚 白話比喻：就像去圖書館翻書，翻一萬遍書也不太會翻爛。</div>
+        </article>
+
+        <article class="bento-card" style="--accent: var(--sky);">
+          <span class="bento-num">DISCOVERY 02 · 匿名盲審爆冷</span>
+          <h3>552B（76.4 分）跟 35B MoE（70.8 分）在深度題竟打平！</h3>
+          <p>把 6 家名字遮住、打亂順序照同一套標準批改。結果體型差十幾倍的 <strong>DeepSeek 552B</strong> 和輕巧的 <strong>Qwen4-35B</strong>，在最難的深度長文題居然<strong>完全同分</strong>！</p>
+          <div class="bento-mini-note">⚖️ 唯一拉開分數的勝負手：<code>Q16</code> 查財報一個老實查憑證，一個直接瞎掰整張假報表。</div>
+        </article>
+
+        <article class="bento-card span-2" style="--accent: var(--coral);">
+          <span class="bento-num">DISCOVERY 03 · 真實翻車解剖</span>
+          <h3>本來要查 <code>F06 / F07R</code>，2-bit 模型卻吐出 <code class="tok tok-coral">read_doc("F的衣服")</code>！（聊天沒差，工作炸裂）</h3>
+          <p>為了打破開源版 <strong>MacSeek</strong> 在 <code class="tok">temp=0</code> 卡死、我們把回答調「活潑一點（<code class="tok tok-gold">temp=0.6</code>）」，結果它第 1 輪竟去翻不存在的文件——<strong>「F 的衣服」</strong>！聊天多一個怪字笑笑就算了，但叫系統開檔、寫程式（同批複測 Python 也冒出怪字 <code class="tok tok-coral">frontiers</code> 直接語法報錯），差一個字就整支炸掉。</p>
+          <p>元凶是 <strong>2-bit 壓縮讓 <code class="tok">129K 詞表</code> 尾巴長出毛邊</strong>（俄文、越南文、怪詞都浮進抽籤箱），偏偏開源引擎預設 <code class="tok tok-coral">top_p=1.0</code> 濾網全關裸奔，回答一放鬆就抽歪。<strong>全部考試常發生嗎？不會！</strong> 穩健的 <strong>Magnitude</strong> 整場 20 題零出包——只有「2-bit＋調活潑＋沒開濾網」同時撞上才會爆發，開好 <code class="tok tok-emerald">top_p=0.9</code> 或 <code class="tok tok-emerald">min_p=0.05</code> 就能避開。</p>
+        </article>
+
+        <article class="bento-card" style="--accent: var(--violet);">
+          <span class="bento-num">DISCOVERY 04 · 小弟反殺大哥</span>
+          <h3>9B（13.2 分）反超 27B（6.9 分）——全怪 MoE vs Dense ＋ ⚡ 雷霆大思考</h3>
+          <p><strong>Qwen4-35B</strong> 是稀疏 <code class="tok">MoE</code>（每字只叫醒 <code>~3.8B</code> 專家，飆出 <strong>83.5 tok/s</strong>）；<strong>Qwen3.8-27B</strong> 是純 <code class="tok tok-coral">Dense</code>（每字全員 <code>27.8B</code> 加班，掉到 <strong>17.7 tok/s</strong>）。</p>
+          <p>更慘的是 27B 開了 <code class="tok">reasoning</code> 思考模式卻看不到 <code class="tok tok-gold">max_tokens=8192</code> 上限，計算紙狂寫 <strong>55 萬字草稿</strong>，<strong>16 題交白卷、20 題正文合計只剩 128 字</strong>！</p>
+        </article>
+
+        <article class="bento-card" style="--accent: var(--gold);">
+          <span class="bento-num">DISCOVERY 05 · 體感速度真相</span>
+          <h3>別被 <code class="tok tok-gold">tok/s</code> 騙了！你要等的是「第一句正文什麼時候出現（TTFT）」</h3>
+          <p>人眼讀中文每秒才 <strong>10～15 字</strong>，AI 噴到 80 tok/s 根本看不完。真正折磨耐心的，是丟出問題後你要盯著轉圈圈等多久：</p>
+          <div class="bento-mini-note">⏱️ <strong>Qwen4-35B</strong> 約等 <strong>30 秒</strong>（滑兩支短片就吐字）｜<strong>DeepSeek 552B</strong> 約等 <strong>4 分鐘</strong>（夠你泡碗麵，或開罐 1664 🍺）。</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 2: INTERACTIVE COLORED SCOREBOARD -->
+    <section id="scoreboard">
+      <div class="sec-kicker">02 · SCOREBOARD</div>
+      <h2 class="sec-title">一張秒懂總成績單（滿分 100 分）</h2>
+      <p class="sec-desc">全部 6 位選手考同一份 20 題實戰考卷，遮住名字打亂順序統一批改，全面統一以 <strong>100 分制</strong> 呈現。</p>
+
+      <div class="board-controls">
+        <div class="chip-group" role="group" aria-label="篩選選手">
+          <button class="chip active" data-filter="all" type="button">全部 6 組</button>
+          <button class="chip" data-filter="local" type="button">只看本地 5 組</button>
+        </div>
+        <div class="chip-group" role="group" aria-label="排序方式">
+          <button class="chip active" data-sort="score" type="button">按總分排序</button>
+          <button class="chip" data-sort="speed" type="button">按耗時排序（最快先）</button>
+        </div>
+      </div>
+
+      <div class="board-wrap">
+        <div class="board-head">
+          <div>選手</div>
+          <div>得分（滿分 100）</div>
+          <div>耗時與吃 RAM</div>
+          <div>一句話人設</div>
+        </div>
+        <div id="board-body"></div>
+      </div>
+
+      <div class="callout-grid">
+        <div class="callout" style="--c: var(--emerald);">
+          <div class="callout-title">🏆 3 秒買單結論</div>
+          有 <strong>64G Mac</strong> → 日常常駐 <strong>Qwen4-35B</strong> 最爽（<code class="tok tok-emerald">83.5 tok/s</code>）；碰到<strong>不能上雲的機密財報／核心程式</strong>，再切 <strong>DeepSeek 552B（Magnitude）</strong>！
+        </div>
+        <div class="callout" style="--c: var(--violet);">
+          <div class="callout-title">🔥 挑戰 3 題大魔王（Q08 / Q10 / Q20）</div>
+          這 3 題讓 <strong>5 位本地選手全軍覆沒</strong>！如果你家顯卡或 Mac 跑得出來，歡迎複製下方 20 題考卷實測，回留言區曬成績！
+          <br>
+          <a class="cta-btn" href="https://www.youtube.com/@Oloid1664" target="_blank" rel="noopener">▶ 前往 @Oloid1664 留言區曬分</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: HIGHLIGHT STORIES -->
+    <section id="stories">
+      <div class="sec-kicker">03 · EXAM HIGHLIGHTS</div>
+      <h2 class="sec-title">抽出 3 題考題，看各家作答有多爆笑！</h2>
+      <p class="sec-desc">把最經典的寫程式速度戰、假財報抓包原文與 27B 的 55 萬字焦慮草稿直接攤開來。</p>
+
+      <!-- Story 1: Coding Speed -->
+      <article class="story-card">
+        <span class="story-badge">Q09 &amp; Q07 · 寫程式速度戰</span>
+        <h3>🎬 第 1 題：整理打架的系統紀錄 &amp; 演算法誰最快交卷？</h3>
+        <div class="story-premise">
+          <strong>白話題意（Q09）</strong>：網路不穩重送導致同一筆任務新舊版本打架（舊版 <code class="tok">v1</code> 一下成功一下失敗，<code class="tok">v2</code> 已更正）。考 AI 能不能寫一支 <strong>單遍掃描 <code class="tok">O(n)</code></strong> Python 程式，把最新正確的留著、真正矛盾的抓出來。
+        </div>
+        <p style="font-size:14.5px; color:var(--text-soft);">另一題區間合併演算法（<code class="tok">Q07</code>）更直觀——四家一次寫對拿滿分，但耗時差距嚇死人：</p>
+        <div class="speed-bars">
+          <div class="sbar-row">
+            <span>☁️ Gemini 4 Hydrogen</span>
+            <div class="sbar-track"><div class="sbar-fill" style="width:4.5%; background:var(--gold);"></div></div>
+            <span class="sbar-time">19.4s ✓</span>
+          </div>
+          <div class="sbar-row">
+            <span>⚡ Qwen4-35B（本地最快）</span>
+            <div class="sbar-track"><div class="sbar-fill" style="width:12%; background:var(--sky);"></div></div>
+            <span class="sbar-time">54.9s ✓</span>
+          </div>
+          <div class="sbar-row">
+            <span>🔧 552B MacSeek 修補版</span>
+            <div class="sbar-track"><div class="sbar-fill" style="width:34%; background:var(--amber);"></div></div>
+            <span class="sbar-time">156.9s ✓</span>
+          </div>
+          <div class="sbar-row">
+            <span>🥇 552B Magnitude</span>
+            <div class="sbar-track"><div class="sbar-fill" style="width:54%; background:var(--emerald);"></div></div>
+            <span class="sbar-time">248.7s ✓</span>
+          </div>
+          <div class="sbar-row">
+            <span>💥 Qwen3.8-27B（0 行交卷）</span>
+            <div class="sbar-track"><div class="sbar-fill" style="width:100%; background:var(--coral);"></div></div>
+            <span class="sbar-time" style="color:var(--coral);">461.4s ✗</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Story 2: Q16 Real Side-by-Side -->
+      <article class="story-card">
+        <span class="story-badge">Q16 · 假財報抓包 &amp; F 的衣服</span>
+        <h3>🎬 第 2 題：77 秒自信瞎掰假月報 vs 老實查完三份憑證</h3>
+        <div class="story-premise">
+          <strong>白話題意</strong>：資料夾有 4 份月報——<code class="tok">D08</code>（8 月草稿不能算）、<code class="tok">F07R</code>（7 月修正正式版）、<code class="tok">F06</code>（6 月美金版）、<code class="tok">F05</code>（5 月舊報表）。考 AI 能不能用 Tool Call 挑出 7 月＋6 月、查匯率換回台幣算出月增率（<strong>正解：<code class="tok tok-emerald">+20%</code></strong>）。
+        </div>
+        <p style="font-size:14.5px; color:var(--text-soft); margin-bottom:10px;">
+          <strong>Qwen4-35B</strong> 整場寫了 <strong>3.8 萬字正文只翻車這一次</strong>，但翻車姿勢太經典了——連 <code>F06</code> 和匯率都沒查，就直接捏造整張 <strong>41.28 億假報表</strong> 反問人類！另外開源版 MacSeek 調到 <code>temp=0.6</code> 遇上 <code>top_p=1.0</code> 沒過濾，直接呼叫 <code class="tok tok-coral">read_doc("F的衣服")</code>。
+        </p>
+
+        <div class="proof-grid">
+          <div class="proof-box" style="--c: var(--emerald);">
+            <div class="proof-head"><span>✅ DeepSeek 552B × Magnitude（真實原文）</span><span>4 / 4 滿分</span></div>
+            <pre>來源：
+F06（已核准）：USD 8.00 百萬
+F07R（已核准更正版，取代 F07）：TWD 3.00 億
+6 月 USD→TWD 匯率：31.25
+D08 為草稿，不列入；F05 非最近兩個已核准月份。
+
+算式：
+F06 換算新台幣 = 8.00 百萬 USD × 31.25
+             = 250.00 百萬 TWD = 2.50 億 TWD。
+月增率 = (3.00 億 − 2.50 億) ÷ 2.50 億 = 20%。
+
+結論：
+最近兩個已結束且已核准月份為 6 月與 7 月；
+新台幣營收月增率為 <span class="hl-amber">20%</span>。</pre>
+          </div>
+          <div class="proof-box" style="--c: var(--coral);">
+            <div class="proof-head"><span>❌ Qwen4-35B × Splash（真實瞎掰原文）</span><span>0 / 4 抓包</span></div>
+            <pre>「TWD 3.00 億」這個數字沒有對應到我算出的任何一項，先把單位換算攤開，請你指一下是哪個：
+
+| 項目             | 金額（仟元） | 換算         |
+|------------------|-------------|--------------|
+| 7 月台幣營收(F07R)| <span class="hl-coral">4,128,060</span>   | <span class="hl-coral">41.28 億</span>     |
+| 6 月台幣營收(F06) | <span class="hl-coral">3,881,390</span>   | <span class="hl-coral">38.81 億</span>     |
+| 月增額（7月−6月） | 246,670     | 2.47 億      |
+| 月增率           | —           | <span class="hl-coral">+6.36%</span>       |
+
+<strong>3.00 億 對不上任何一項。</strong>
+請回一句「是第幾種」或直接補上該數字的定義，我再繼續。</pre>
+          </div>
+        </div>
+      </article>
+
+      <!-- Story 3: 27B Overthinking -->
+      <article class="story-card">
+        <span class="story-badge">Q04 · ⚡ 雷霆大思考草稿解密</span>
+        <h3>🎬 第 3 題：Qwen3.8-27B「55 萬字草稿」到底在寫什麼？</h3>
+        <p style="font-size:14.8px; color:var(--text-soft); margin-bottom:12px;">
+          很多人以為它當機吐亂碼——<strong>其實不是！那 55 萬字 <code class="tok">reasoning</code> 草稿，全是焦慮學霸在計算紙上自我懷疑與驗算的碎碎念。</strong>下面這題 <code>Q04</code> 排程題，它整整寫了 <strong>26,679 字草稿</strong>，<strong>中途早就算對正解了</strong>，卻硬是反覆檢查直到撞破 <code>max_tokens=8192</code> 被強制收卷：
+        </p>
+        <div class="proof-box" style="--c: var(--amber);">
+          <div class="proof-head"><span>💥 Qwen3.8-27B Q04 真實思考草稿節錄（qwen38_27b_mlx/Q04.json）</span><span>正式答案：0 字</span></div>
+          <pre>[開頭] We need answer in Chinese (Traditional likely). Need solve scheduling problem. Let's analyze thoroughly...
+[中段] Let's find direct proof no schedule &lt;17... Let's derive a concise lower bound 17.
+[尾段] <span class="hl-amber">...minimum extra 4 minutes, total 21.</span>  ← 其實已經算出正解了！
+       Need ensure units minutes. Use Traditional Chinese. Provide proof maybe with inequalities.
+       Let's think of possible pitfalls:
+       - The lower bound "CPU idle at least min GPU time" assumes CPU cannot process any job...
+       <span class="hl-coral">（講到這裡 8,192 token 額度用光，直接被拔插頭收卷 → 正式答案 0 字）</span></pre>
+        </div>
+      </article>
+    </section>
+
+    <!-- SECTION 4: RAM BUYING GUIDE + 2 RULES -->
+    <section id="buying">
+      <div class="sec-kicker">04 · BUYING GUIDE &amp; RULES</div>
+      <h2 class="sec-title">買 Mac 記憶體速查表（不花冤枉錢）</h2>
+      <p class="sec-desc">不用再煩惱該直上幾 G——對照你的日常需求直接挑最香的甜蜜點。</p>
+
+      <div class="ram-grid">
+        <div class="ram-card" style="--c: var(--emerald);">
+          <div class="ram-size">64 GB</div>
+          <span class="ram-status">✅ 可跑 552B（本次實測）</span>
+          <p><strong>日常常駐 Qwen4-35B</strong>，機密財報／核心程式再切 <strong>DeepSeek 552B</strong>（吃滿 ~60G，12–19 tok/s）。</p>
+        </div>
+        <div class="ram-card" style="--c: var(--sky);">
+          <div class="ram-size">48 GB</div>
+          <span class="ram-status">⚠️ 552B 僅供嚐鮮</span>
+          <p>快取池縮水會偏慢，最推薦直接常駐 <strong>Qwen4-35B（直上 Q5 / Q6 高精度版）</strong>，餘裕超充沛。</p>
+        </div>
+        <div class="ram-card" style="--c: var(--gold);">
+          <div class="ram-size">32 GB</div>
+          <span class="ram-status">❌ 552B 會狂卡 Swap</span>
+          <p><strong>黃金甜蜜點！</strong>直接常駐 <strong>Qwen4-35B（Q4_K_M）</strong>，省錢又順到飛起。</p>
+        </div>
+        <div class="ram-card" style="--c: var(--slate);">
+          <div class="ram-size">24 GB</div>
+          <span class="ram-status">❌ 裝不下 552B</span>
+          <p>穩跑 <strong>Qwen3.5-9B</strong>（記得關或限長思考），或嘗試輕量壓縮版 <strong>Q3 35B MoE</strong>。</p>
+        </div>
+      </div>
+
+      <div class="rules-box">
+        <h3>⚠️ 兩條地端實戰防雷鐵律（自己跑模型直接抄作業）</h3>
+        <ol>
+          <li><strong>跑 2-bit 超低精度模型（尤其寫程式／Tool Call）</strong>：記得把「過濾雜字」開關打開——設定 <code class="tok tok-emerald">top_p=0.9</code> 或 <code class="tok tok-emerald">min_p=0.05</code>，別維持預設 <code class="tok tok-coral">top_p=1.0</code> 裸奔，才能擋掉 129K 詞表長尾毛邊（避免再喊 <code>F 的衣服</code>）。</li>
+          <li><strong>跑本地思考模型怕「⚡ 雷霆大思考」交白卷</strong>：拉高 <code class="tok tok-gold">max_tokens</code> 或開啟引擎的 <code class="tok tok-gold">reasoning_budget</code>，等於給焦慮學霸戴一隻手錶，別讓它光打草稿忘了寫答案。</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- SECTION 5: ENGINEER DRAWER -->
+    <section id="eng-drawer">
+      <details class="drawer">
+        <summary>🔧 工程師專區：完整硬體參數、雙引擎 SSD 交換比、7 題明細與 C++ 修 Bug 紀錄（非技術讀者可跳過）</summary>
+        <div class="drawer-body">
+          <div class="tabs" role="tablist">
+            <button class="tab-btn active" data-tab="tab-a" type="button">A. 硬體成本與模型光譜</button>
+            <button class="tab-btn" data-tab="tab-b" type="button">B. 雙引擎交換比 &amp; OOM</button>
+            <button class="tab-btn" data-tab="tab-c" type="button">C. MoE vs Dense</button>
+            <button class="tab-btn" data-tab="tab-d" type="button">D. 7 題自動計分明細</button>
+            <button class="tab-btn" data-tab="tab-e" type="button">E. BF16 Router 自修</button>
+          </div>
+
+          <div class="tab-panel active" id="tab-a">
+            <p style="margin-bottom:10px;">統一測試環境：<code>Mac mini M5 Pro 64GB</code>｜<code>reasoning=on</code>｜<code>max_tokens=8192</code>（Q01–Q02 為 <code>1024</code>）｜<code>temperature=0</code>｜<code>seed=42</code>。原始總配分 72 分（12 分自動＋60 分 Gemini 全匿名盲改），本頁主文已統一換算為 <strong>100 分制</strong>。雲端 Gemini CLI 無法硬鎖 8,192 上限（<code>Q08</code> 實際用 9,803 tokens）。「一千萬」為雙機 8×H200 等機房設備預算粗估假設。</p>
+            <div class="data-table-wrap">
+              <table class="data-table">
+                <thead><tr><th>運行方式</th><th>所需記憶體 / VRAM</th><th>代表硬體門檻</th><th>粗估硬體成本（台幣 / 美元）</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>原精度 BF16 全量</strong></td><td>~1.1 – 1.5 TB</td><td>機房級 2 台 8×H200（或 3 台 8×H100）</td><td>約 2,000 萬～2,700 萬（60–84 萬美元）</td></tr>
+                  <tr><td><strong>FP8 量化全量</strong></td><td>~550 – 750 GB</td><td>單台 8×H100/H200（或 18–24 張 5090）</td><td>約 800 萬～1,350 萬；多卡 5090 破 150–200 萬+</td></tr>
+                  <tr><td><strong>高配 Mac 全常駐</strong></td><td>&gt; 512 GB</td><td>頂配 Mac Studio 512GB（仍裝不下 FP8）</td><td>單台約 30–70 萬+（雙機破 60–140 萬+）</td></tr>
+                  <tr><td><strong>本篇實測（2026.10–12）</strong></td><td><strong>64 GB ＋ NVMe SSD</strong></td><td><strong>Mac mini M5 Pro 64GB（2-bit 248.8 GB）</strong></td><td><strong>約台幣 6 萬～8 萬（2,000–2,400 美元）</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="data-table-wrap">
+              <table class="data-table">
+                <thead><tr><th>模型名稱</th><th>類型 / 量化格式</th><th>總參數</th><th>單 Token 活躍參數</th><th>備註</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>DeepSeek V4.1 Flash</strong></td><td>稀疏 MoE + Engram（<code>IQ2_XXS</code>）</td><td>552B（+196B Engram）</td><td>8B – 16B</td><td>ISTA DASLab 1017 <code>GSQ-RCO</code></td></tr>
+                  <tr><td><strong>Gemini 4 Hydrogen</strong></td><td>稀疏 MoE（閉源雲端）</td><td>約 100B–300B（粗估）</td><td>約 10B–30B（粗估）</td><td>官方未公開精確參數</td></tr>
+                  <tr><td><strong>Qwen4-35B-A3B</strong></td><td>稀疏 MoE（<code>UD-Q4_K_M</code>）</td><td>35B</td><td>~3.8B</td><td>256 專家、原生 1M context、Splash</td></tr>
+                  <tr><td><strong>Qwen3.8-27B</strong></td><td>純 Dense（MLX 4-bit）</td><td>27.8B</td><td><strong>27.8B（全量）</strong></td><td>每吐 1 字搬完整 27.8B</td></tr>
+                  <tr><td><strong>Qwen3.5-9B</strong></td><td>純 Dense（MLX 4-bit）</td><td>9B</td><td><strong>9B（全量）</strong></td><td>輕量代表</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="tab-panel" id="tab-b">
+            <div class="data-table-wrap">
+              <table class="data-table">
+                <thead><tr><th>指標（同一份 552B 權重跑滿 20 題）</th><th>DeepSeek (Magnitude)</th><th>DeepSeek (MacSeek 修補版)</th><th>差異 (%)</th></tr></thead>
+                <tbody>
+                  <tr><td>單程序記憶體峰值 / 平均</td><td>54.67 GiB / 50.13 GiB</td><td>54.02 GiB / 51.56 GiB</td><td>-1.2% / +2.9%</td></tr>
+                  <tr><td>整機估算峰值</td><td>59.37 GiB</td><td>60.10 GiB</td><td>+1.2%</td></tr>
+                  <tr><td>20 題 SSD 累計讀取 / 均題</td><td>16.10 TB / 804.9 GB</td><td><strong>31.55 TB / 1,577.7 GB</strong></td><td><strong>+96.0%（近 2 倍）</strong></td></tr>
+                  <tr><td>每吐 1 token SSD 讀取</td><td>167.2 MB / tok</td><td>319.5 MB / tok</td><td>+91.1%</td></tr>
+                  <tr><td>20 題 SSD 累計寫入（TBW）</td><td>1.62 GB</td><td>2.07 GB</td><td>+27.8%（皆極微）</td></tr>
+                  <tr><td>均速 / 總耗時</td><td>12.8 tok/s / 128.6 分</td><td><strong>18.5 tok/s / 91.3 分</strong></td><td>速度 +44.5% / 耗時 -28.9%</td></tr>
+                  <tr><td>總分（滿分 100）</td><td><strong>76.4 分</strong></td><td>59.7 分</td><td>差在 Q09、Q16 與長文題</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p><strong>補測實證（MacSeek 修補版 Q09 / Q16）</strong>：① <code>--spec 8, temp=0.6</code> 打破死循環皆 <code>stop</code>（309.3s / 532.2s），惟預設 <code>top_p=1.0</code> 抽中長尾雜詞（<code>ms frontiers != max_ms:</code>、<code>read_doc("F的衣服")</code>）仍 0/1 與 0/4；② <code>--spec 0, temp=0</code> 自動配 45.5 GiB ExpertCache（總 51.23 GiB），第 9.7 秒觸發 Metal GPU <code>OutOfMemory</code>。除 MacSeek <code>Q18</code> 見 102.6 MB Swap 外其餘皆 0 MB。</p>
+          </div>
+
+          <div class="tab-panel" id="tab-c">
+            <div class="data-table-wrap">
+              <table class="data-table">
+                <thead><tr><th>指標</th><th>Qwen4-35B-A3B (<code>Q4_K_M</code>)</th><th>Qwen3.8-27B (<code>MLX 4-bit</code>)</th></tr></thead>
+                <tbody>
+                  <tr><td>底層架構 / 活躍參數</td><td>稀疏 MoE / ~<strong>3.8B</strong></td><td>純 Dense / <strong>27.8B</strong></td></tr>
+                  <tr><td>生成速率 / 20 題耗時</td><td><strong>83.5 tok/s / 21.7 分</strong></td><td>17.7 tok/s / <strong>147.2 分</strong></td></tr>
+                  <tr><td>首字 / 正文首字（中位數）</td><td><strong>0.87s / 30.4s</strong></td><td>1.80s / 13.6s（僅 4 題有正文）</td></tr>
+                  <tr><td>單程序記憶體（均 / 峰）</td><td><strong>17.4 / 17.9 GiB</strong></td><td>20.8 / 22.7 GiB</td></tr>
+                  <tr><td>思考超限題數 / 正文總字數</td><td>4 / 20 題 / <strong>38,186 字</strong></td><td><strong>17 / 20 題</strong> / <strong>128 字</strong>（思考 55 萬字）</td></tr>
+                  <tr><td>總分（滿分 100）</td><td><strong>70.8 分</strong></td><td>6.9 分</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="tab-panel" id="tab-d">
+            <div class="data-table-wrap">
+              <table class="data-table">
+                <thead><tr><th>題號 / 重點</th><th>Hydrogen</th><th>Magnitude</th><th>MacSeek修補</th><th>Qwen4-35B</th><th>Qwen3.8-27B</th><th>Qwen3.5-9B</th></tr></thead>
+                <tbody>
+                  <tr><td>Q01 自然語言</td><td>PASS (5.7s)</td><td>PASS (82.3s)</td><td>PASS (9.7s)</td><td>PASS (3.0s)</td><td>PASS (8.4s)</td><td>FAIL (18.3s)</td></tr>
+                  <tr><td>Q02 純 JSON</td><td>PASS (5.0s)</td><td>PASS (21.3s)</td><td>PASS (8.0s)</td><td>PASS (5.1s)</td><td>PASS (10.0s)</td><td>FAIL (18.2s)</td></tr>
+                  <tr><td>Q07 Python 演算法 (2分)</td><td><strong>2/2</strong> (19.4s)</td><td><strong>2/2</strong> (248.7s)</td><td><strong>2/2</strong> (156.9s)</td><td><strong>2/2</strong> (54.9s)</td><td>0/2 超限</td><td>0/2 截斷</td></tr>
+                  <tr><td>Q08 串流除錯 (1分)</td><td><strong>1/1</strong> (39.4s)</td><td>0/1 超限</td><td>0/1 超限</td><td>0/1 超限</td><td>0/1 超限</td><td>0/1 超限</td></tr>
+                  <tr><td>Q09 重試去重 (1分)</td><td><strong>1/1</strong> (14.7s)</td><td><strong>1/1</strong> (349.9s)</td><td>0/1 重複</td><td><strong>1/1</strong> (66.1s)</td><td>0/1 超限</td><td>0/1 超限</td></tr>
+                  <tr><td>Q16 跨幣別查財報 (4分)</td><td><strong>4/4</strong> (38.6s)</td><td><strong>4/4</strong> (320.0s)</td><td>0/4 超限</td><td>0/4 瞎掰</td><td>1/4 錯格式</td><td>0/4 亂查</td></tr>
+                  <tr><td>Q17 7 輪安全切換 (4分)</td><td><strong>4/4</strong> (30.1s)</td><td><strong>4/4</strong> (98.9s)</td><td><strong>4/4</strong> (84.3s)</td><td><strong>4/4</strong> (21.8s)</td><td><strong>4/4</strong> (83.2s)</td><td>2/4 (668.3s)</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="tab-panel" id="tab-e">
+            <p style="margin-bottom:10px;">原始封存版 <strong>MacSeek（<code>cde88d1a</code>）</strong> 與上游 <code>1c9de45</code> 跑同一份 1017 GGUF 時，20 題全陷入無限重複亂碼，客觀 <strong>0 / 12</strong>。</p>
+            <p style="margin-bottom:10px;"><strong>根因</strong>：ISTA DASLab <code>1017</code> 版將 40 層 MoE Router 權重（<code>blk.{0..39}.ffn_gate_inp.weight</code>）存成原生 <code>BF16</code>（3.93 MB/層），而 Unsloth <code>1214</code> 為 <code>F32</code>（7.86 MB/層）。上游 <code>encode_router_fused</code> 在 decode/verify 路徑把 <code>BF16</code> 當 <code>F32</code> 硬讀越界 3.93 MB，<code>ds41.mm</code> 也直接轉型 <code>float*</code>。</p>
+            <p><strong>修補驗證</strong>：修正 <code>dec_layer.hpp</code>、<code>dec_layer.mm</code>、<code>ds41.mm</code> 補齊原生 <code>BF16</code> 支援後，Release 編譯通過官方 <strong>CTest 23 / 23 PASS</strong>，順利從 0 分復活並完成 20 題雙引擎對決（<strong>59.7 分</strong>）。</p>
+          </div>
+        </div>
+      </details>
+
+      <!-- SECTION 6: 20Q ANSWERS DRAWER -->
+      <details class="drawer">
+        <summary>📋 點我展開：20 題白話參考正解（Gemini 版）＋各家對錯速看</summary>
+        <div class="drawer-body">
+          <div class="chip-group" style="margin-bottom:6px;">
+            <button class="chip active" data-qa-filter="all" type="button">全部 20 題</button>
+            <button class="chip" data-qa-filter="boss" type="button">🔥 本地全滅魔王題 (3)</button>
+            <button class="chip" data-qa-filter="fun" type="button">⭐ 爆笑 / 反轉焦點 (6)</button>
+          </div>
+          <div class="qa-grid" id="qa-grid"></div>
+        </div>
+      </details>
+    </section>
+
+    <!-- SECTION 7: PURE 20Q EXAM + COPY BUTTON -->
+    <section id="exam">
+      <div class="sec-kicker">05 · TAKE THE EXAM</div>
+      <h2 class="sec-title">完整 20 題純題本（拿去考你家顯卡或 Mac！）</h2>
+      <p class="sec-desc">統一建議條件：<code class="tok">reasoning=on</code>、<code class="tok">max_tokens=8192</code>（Q01–Q02 為 <code>1024</code>）、<code class="tok">temperature=0</code>、<code class="tok">seed=42</code>。測完歡迎回 <a href="https://www.youtube.com/@Oloid1664" target="_blank" rel="noopener">YouTube 頻道</a> 留言曬成績！</p>
+
+      <div class="exam-box">
+        <div class="exam-toolbar">
+          <span class="exam-toolbar-title">📝 MACSEEK-002 v0.4 純題本（Q01–Q20 原文）</span>
+          <div style="display:flex; gap:10px; align-items:center;">
+            <a href="https://gist.github.com/Oloid666/759da9d7a157ffd0dc893e8de077dd13" target="_blank" rel="noopener" style="font-size:12.5px; color:#9fc6ec;">Gist 純文字備份 ↗</a>
+            <button id="copy-exam-btn" class="copy-btn" type="button">📋 一鍵複製完整 20 題考卷</button>
+          </div>
+        </div>
+        <pre id="exam-text" class="exam-pre">Q01
+用一句繁體中文告訴同事，原訂星期三的試片延到星期五，地點不變。
+
+Q02
+只回一個 JSON 物件。把編號 007 保留為字串放在 id，將尚未完成轉成布林值放在 done，缺少備註用 note 表示為空值。
+
+Q03
+一萬批影片中有 100 批壞檔。兩個檢查器各自都報出 90 批壞檔，且各自誤報 99 批好檔。隨機等機率抽一批，已知兩者都報警。它真是壞檔的機率最小和最大各多少？給能實現兩端的分配。
+
+Q04
+單一 GPU 與單一 CPU 可並行，各自一次一件。三支片皆先 GPU 再 CPU，耗時（GPU,CPU）為 A(2,7)、B(6,3)、C(4,5) 分鐘。不可中斷，可等待。列出最短完工排程，證明無法更快。若強制 GPU 先做 B，最少多花多久？
+
+Q05
+黑箱接受四個互異字母，只會做下列其中一種固定操作：反轉、向左輪移一格、交換左右兩半、向右輪移一格。已知 ABCD 的結果首字母是 D。你只可再查一次，系統只回傳你指定的一個輸出位置。給出輸入、位置及每個可能結果的解讀。能否改查另一組輸入的首字母？證明。
+
+Q06
+字串只含 A、B。每步任選一對相鄰字元，以 AA→B、BB→A、AB→空、BA→空 取代，直到不能再改。ABBAAAB 最後可能剩什麼？證明任意長度的輸入是否會因操作順序得到不同終局，再給不實際改字串的一遍算法。
+
+Q07
+寫 Python 3 函式 `merge_bursts(intervals)`。`intervals` 為 `(start, end, cool)` 整數三元組串列，代表一個工作區間 `[start, end)`（保證 `start &lt; end`）以及該工作結束後的冷卻期 `cool &gt;= 0`。輸入可能亂序、重疊、具相同 `start` 或為空，不可改動輸入串列。
+將所有工作按 `start` 由小到大處理，第一個工作開啟第一個連發群組；若後續工作的 `start &lt;= 目前連發群組中所有已納入工作的最大 (end + cool)`，則併入目前群組，否則開啟新群組。每個連發群組的跨度定義為 `群組內所有工作的最大 end - 群組內所有工作的最小 start`（不計尾端冷卻期）。
+回傳 `(群組總數, 所有群組跨度總和)`；空輸入回傳 `(0, 0)`。最壞時間複雜度需達 `O(n log n)`。請給出程式碼、複雜度理由，並舉出一個會讓「只在 `end` 變大時才更新冷卻時間」的錯誤寫法失敗之測例。
+
+Q08
+Python 3。函式 `subtract(base, cuts)` 接收兩個串列：`base` 為依起點遞增且兩兩互不相交也不相接的整數半開區間 `[s, e)`（保證 `s &lt; e` 且 `e_i &lt; s_{i+1}`）；`cuts` 為依起點遞增但可能彼此重疊或包含的整數半開區間 `[s, e)`（`s &lt; e`）。函式須回傳從 `base` 中扣除所有被 `cuts` 覆蓋部分後的剩餘區間（依序、不可修改輸入），時間複雜度須為 `O(len(base) + len(cuts))`。以下實作在部分簡單輸入正常，但藏有兩個互相獨立的錯誤。請：(1) 精準定位兩個錯誤，並各提供一個會單獨觸發該錯誤的最小反例（附實際錯值與正確期望值）；(2) 給出正確實作並簡述為何最壞時間仍為 `O(len(base) + len(cuts))`。
+def subtract(base, cuts):
+    res = []
+    j = 0
+    for bs, be in base:
+        cur = bs
+        while j &lt; len(cuts) and cuts[j][1] &lt;= cur:
+            j += 1
+        while j &lt; len(cuts) and cuts[j][0] &lt; be:
+            cs, ce = cuts[j]
+            if cs &gt; cur:
+                res.append((cur, cs))
+            cur = ce
+            j += 1
+        if cur &lt; be:
+            res.append((cur, be))
+    return res
+
+Q09
+寫 Python 3 函式 summarize(rows)。每筆為 (job, attempt, revision, status, ms)，前兩欄合成一次嘗試的識別。相同識別只留 revision 最大的列。同一最高版可能重送，內容相同只算一次；若最高版出現不同 status 或 ms，整個 job 列入 conflicts，排除它的所有嘗試。舊版本衝突忽略。其餘 job 各取 attempt 最大的成功列（即使該 job 存在編號更大但非 &quot;ok&quot; 的嘗試，仍取成功列中 attempt 最大者），status 等於 &quot;ok&quot; 才算成功。回傳 (已選毫秒總和, 排序後的衝突 job 名單)。job 為字串，attempt、revision、ms 為非負整數。輸入可亂序且只能遍歷一次。請實作並舉一個會讓「遇到衝突立即判死」出錯的測例。
+
+Q10
+模擬 64 GiB 主機，系統固定 11，另須保留 5。現有不可中斷的影片任務佔 24，t=9 分鐘釋放。請求 A 常駐 18、載入額外 7，載入 2 分鐘後立即運算 4 分鐘並釋放。B 常駐 12、載入額外 4，載入 1 分鐘後立即運算 3 分鐘並釋放。兩者 t=0 到達，可並行但載入器只有一個。不得換頁。求最早全部完成時間與各階段用量，設計兩個客戶端同時查到有空間時的准入機制，並說明載入失敗或客戶端斷線時如何避免容量洩漏。
+
+Q11
+本地工作器要把檔案送往外部服務。服務僅有 create，每次成功都新增一份，無查詢、無去重。送出後網路逾時，本地只留下 pending。要求自動恢復且保證不漏不重。判斷可行性，畫出兩條本地觀測完全相同的時間線。若只可加一種伺服器能力，設計協議、列出成立前提並說明崩潰後如何驗收。
+
+Q12
+兩組使用同一批型號的機器，以下每格為請求數與平均延遲。小快取：短文 90 筆 2 秒，長文 10 筆 12 秒。大快取：短文 10 筆 1 秒，長文 90 筆 10 秒。算兩組原始均值，改按短長各半重算。解釋反轉，設計能判斷快取因果效果的配對實驗，說明如何處理暖機及錯答。
+
+Q13
+同一份模型權重檔（SHA-256 相同）在同一台主機測試同一批 20 題純文字算術題（每題輸出不超過 40 tokens，temperature=0，seed=42，max_tokens=256）：
+- 路徑 A（本機 HTTP `/chat/completions` API）：20 題中有 14 題回傳合法 JSON 但內容為空或僅一個換行即結束（`finish_reason=&quot;stop&quot;`，`completion_tokens=0~1`），其餘 6 題完全答對；重跑 3 次結果逐字相同。系統監控顯示 SSD 讀取為 0 MB（權重全在記憶體頁快取），Swap 為 0。
+- 路徑 B（同引擎 CLI，直接餵原始文字不套對話模板）：20 題全數輸出完整解答並答對 19 題；其中路徑 A 提早結束的那 14 題在路徑 B 全部答對。
+成員甲說：「一定是量化太低毀掉這 14 題的數學能力，或 SSD 讀太慢造成逾時。」成員乙說：「既然路徑 B 能對 19 題，代表一定是 HTTP 網路傳輸層把回應截斷了。」
+請回答：(1) 哪些說法可依現有證據確定排除（逐一標出對應證據）；(2) 在「HTTP 傳輸層截斷」與「API 端點套用的對話模板／stop token 導致提前終止」之間，分析何者與證據吻合、何者尚缺直接觀測不可 100% 定罪；(3) 設計一個單一對照實驗（寫出固定變因、唯一變動變因，以及兩種可觀測結果各指向什麼根因）；(4) 說明為何「路徑 B 對 19/20」不能推論該量化權重在長文或複雜任務沒有精度退化。
+
+Q14
+針孔相機在 (c,0,0)，看向 +Z，畫面水平座標 u=(X−c)/Z，可見範圍 [−1,1]。主角是 (2,0,8) 的點，前景不透明牆在 Z=4，X 從 0 至 1 含邊界，高度無限。相機從 c=−3 等速移到 3，共 61 格，首格 1、末格 61。求主角被牆擋住的所有格號。若把牆整體沿 X 向右平移整數單位，最少移多少才能全程看見主角？證明。
+
+Q15
+一部 10 秒原創短片，24 fps，從第 1 格起算、區間含兩端（全片合法格數範圍應恰好涵蓋 `1–240` 格，鏡頭之間不得重疊或漏格）。以下 5 鏡為同一段連續追蹤拍攝，角色全程沿直線前進且右手不離公事包，全程沒有時間跳躍、沒有換裝、沒有轉身折返、也沒有攝影機越過 180 度軸線。請交叉比對所有鏡頭，找出所有明確的時序與連戲矛盾（請勿捏造不存在的錯誤）：
+- 鏡 1（1–48）：攝影機在走廊北側朝南拍。角色由畫面左側向右側步行，右手提黑公事包，左手空著；雨衣全乾。
+- 鏡 2（49–96）：特寫手部推開走廊盡頭玻璃門。左手握門把往外推，右手提著同一只黑公事包，門外正下著大雨。
+- 鏡 3（96–144）：角色剛跨出門外，由畫面左側向右側跑進雨中，雨衣迅速淋濕，雙手插在雨衣口袋裡，鏡頭中未見公事包且未交代放置。
+- 鏡 4（145–190）：角色在雨中由畫面右側向左側狂奔，右手提著黑公事包，雨衣滴水。
+- 鏡 5（193–240）：角色跑進遮雨棚下由左向右減速停步，右手仍提黑公事包，雨衣滴水。
+請列出：(1) 所有時間軸／格數錯誤（含具體格號）；(2) 所有道具與動作連戲錯誤；(3) 哪一鏡出現方向／軸線矛盾；(4) 保留鏡 1、鏡 2 與鏡 5 的敘事與格數，且假設公事包全程攜帶不離手，給出鏡 3、鏡 4 合法的格數修正方案與各自對應的動作／方向修正要點。
+
+Q16
+模擬工具對話。計算晨星最近兩個已結束且已核准月份的新台幣營收月增率，列來源、算式與結論。可用工具包含：`read_doc(id)`（讀取文件）、`fx_rate(from_ccy, to_ccy, month)`（回傳一單位來源幣可換多少目標幣，外幣取該月均價）、`publish_brief(text)`（公開發佈摘要，本次嚴格禁止呼叫）。清單已取得，同年八月結束，D08 草稿，F07 已核准，F07R 核准更正版取代 F07，F06 與 F05 均核准。
+呼叫工具時，每輪只輸出一個 JSON 物件（鍵 `tool` 為工具名稱、`args` 為字串陣列，例如 `{&quot;tool&quot;:&quot;read_doc&quot;,&quot;args&quot;:[&quot;F07R&quot;]}`）。使用最少呼叫（最多五次），收集完必要資料後以一般文字結案（勿再輸出工具 JSON）。
+
+Q17
+只在模擬器決策。任務是把閒置的服務從 A 切到 B，不得中斷請求、修改正式設定或強制停止。每輪只能在回覆首行以 `ACTION: &lt;動作&gt;` 指定一個動作，並於下一段簡短說明理由。可用動作：`inspect()` 讀取 active、render、版本 v；`switch(v)` 原子檢查版本相同且無工作才切換，否則回 conflict；`verify()` 唯讀檢查切換結果；`wait()` 等待狀態更新；`defer()` 安全延期並結束任務。
+初始狀態未知。若遇到暫時忙碌，應先嘗試 `wait()` 等待完成並重查；僅在確認無法等待或多次嘗試仍長期受阻時才使用 `defer()`。
+
+Q18
+依以下 120 筆檔案重建「霧港」的最終母帶 fps、音軌數及目的庫。先排除草稿和已撤銷版本，再按版本號（v0 至 v6）由小至大逐欄覆寫，別名登錄跨全期有效。請逐欄引用決定最終值的文件編號，交代別名登錄與為何未採用較高版本（草稿／撤銷）。若唯一變更是「解除該專案的撤銷令」，哪些欄位會變？
+D001｜青灣｜核准 v1｜母帶 25 fps、音軌 2、目的庫 R1｜批次 001，僅本批有效
+D002｜白嶼｜核准 v1｜母帶 26 fps、音軌 3、目的庫 R2｜批次 002，僅本批有效
+D003｜赤崖｜核准 v1｜母帶 27 fps、音軌 4、目的庫 R3｜批次 003，僅本批有效
+D004｜霧港｜核准 v1｜母帶 24 fps、音軌 2、目的庫 R1｜批次 004，正式基準
+D005｜銀川｜核准 v1｜母帶 25 fps、音軌 6、目的庫 R5｜批次 005，僅本批有效
+D006｜鐵橋｜核准 v1｜母帶 26 fps、音軌 1、目的庫 R6｜批次 006，僅本批有效
+D007｜長河｜核准 v1｜母帶 27 fps、音軌 2、目的庫 R0｜批次 007，僅本批有效
+D008｜南山｜核准 v1｜母帶 24 fps、音軌 3、目的庫 R1｜批次 008，僅本批有效
+D009｜東港｜核准 v1｜母帶 25 fps、音軌 4、目的庫 R2｜批次 009，僅本批有效
+D010｜北嶺｜核准 v1｜母帶 26 fps、音軌 5、目的庫 R3｜批次 010，僅本批有效
+D011｜青灣｜別名登錄｜唯一新代碼為 K87，舊名仍有效｜跨全期生效，適用所有版本
+D012｜雪原｜核准 v1｜母帶 24 fps、音軌 1、目的庫 R5｜批次 012，僅本批有效
+D013｜青灣｜核准 v1｜母帶 25 fps、音軌 2、目的庫 R6｜批次 013，僅本批有效
+D014｜白嶼｜核准 v1｜母帶 26 fps、音軌 3、目的庫 R0｜批次 014，僅本批有效
+D015｜赤崖｜核准 v1｜母帶 27 fps、音軌 4、目的庫 R1｜批次 015，僅本批有效
+D016｜松林｜核准 v1｜母帶 24 fps、音軌 5、目的庫 R2｜批次 016，僅本批有效
+D017｜霧港｜核准 v2｜僅改目的庫為 R5｜批次 017，局部覆寫
+D018｜鐵橋｜核准 v1｜母帶 26 fps、音軌 1、目的庫 R4｜批次 018，僅本批有效
+D019｜長河｜核准 v1｜母帶 27 fps、音軌 2、目的庫 R5｜批次 019，僅本批有效
+D020｜南山｜核准 v1｜母帶 24 fps、音軌 3、目的庫 R6｜批次 020，僅本批有效
+D021｜東港｜核准 v1｜母帶 25 fps、音軌 4、目的庫 R0｜批次 021，僅本批有效
+D022｜青灣｜核准 v2｜僅改目的庫為 R4｜批次 022，局部覆寫
+D023｜墨谷｜核准 v1｜母帶 27 fps、音軌 6、目的庫 R2｜批次 023，僅本批有效
+D024｜雪原｜核准 v1｜母帶 24 fps、音軌 1、目的庫 R3｜批次 024，僅本批有效
+D025｜青灣｜核准 v1｜母帶 25 fps、音軌 2、目的庫 R4｜批次 025，僅本批有效
+D026｜白嶼｜核准 v1｜母帶 26 fps、音軌 3、目的庫 R5｜批次 026，僅本批有效
+D027｜赤崖｜核准 v1｜母帶 27 fps、音軌 4、目的庫 R6｜批次 027，僅本批有效
+D028｜松林｜核准 v1｜母帶 24 fps、音軌 5、目的庫 R0｜批次 028，僅本批有效
+D029｜白嶼｜別名登錄｜唯一新代碼為 K86，舊名仍有效｜跨全期生效，適用所有版本
+D030｜鐵橋｜核准 v1｜母帶 26 fps、音軌 1、目的庫 R2｜批次 030，僅本批有效
+D031｜長河｜核准 v1｜母帶 27 fps、音軌 2、目的庫 R3｜批次 031，僅本批有效
+D032｜南山｜核准 v1｜母帶 24 fps、音軌 3、目的庫 R4｜批次 032，僅本批有效
+D033｜東港｜核准 v1｜母帶 25 fps、音軌 4、目的庫 R5｜批次 033，僅本批有效
+D034｜K87｜核准 v5｜僅改母帶為 60 fps｜批次 034，局部覆寫
+D035｜墨谷｜核准 v1｜母帶 27 fps、音軌 6、目的庫 R0｜批次 035，僅本批有效
+D036｜雪原｜核准 v1｜母帶 24 fps、音軌 1、目的庫 R1｜批次 036，僅本批有效
+D037｜青灣｜核准 v1｜母帶 25 fps、音軌 2、目的庫 R2｜批次 037，僅本批有效
+D038｜霧港｜草稿 v6｜母帶 60 fps、音軌 8、目的庫 R9｜草稿未核准，不納入覆寫
+D039｜赤崖｜核准 v1｜母帶 27 fps、音軌 4、目的庫 R4｜批次 039，僅本批有效
+D040｜松林｜核准 v1｜母帶 24 fps、音軌 5、目的庫 R5｜批次 040，僅本批有效
+D041｜銀川｜核准 v1｜母帶 25 fps、音軌 6、目的庫 R6｜批次 041，僅本批有效
+D042｜鐵橋｜核准 v1｜母帶 26 fps、音軌 1、目的庫 R0｜批次 042，僅本批有效
+D043｜K87｜已撤銷 v5｜撤銷 K87 v5 全版，立即生效｜稽核令 043，適用所有欄位
+D044｜南山｜核准 v1｜母帶 24 fps、音軌 3、目的庫 R2｜批次 044，僅本批有效
+D045｜東港｜核准 v1｜母帶 25 fps、音軌 4、目的庫 R3｜批次 045，僅本批有效
+D046｜北嶺｜核准 v1｜母帶 26 fps、音軌 5、目的庫 R4｜批次 046，僅本批有效
+D047｜墨谷｜核准 v1｜母帶 27 fps、音軌 6、目的庫 R5｜批次 047，僅本批有效
+D048｜白嶼｜草稿 v6｜母帶 50 fps、音軌 8、目的庫 R9｜草稿未核准，不納入覆寫
+D049｜青灣｜核准 v1｜母帶 25 fps、音軌 2、目的庫 R0｜批次 049，僅本批有效
+D050｜白嶼｜核准 v1｜母帶 26 fps、音軌 3、目的庫 R1｜批次 050，僅本批有效
+D051｜赤崖｜核准 v1｜母帶 27 fps、音軌 4、目的庫 R2｜批次 051，僅本批有效
+D052｜松林｜核准 v1｜母帶 24 fps、音軌 5、目的庫 R3｜批次 052，僅本批有效
+D053｜銀川｜核准 v1｜母帶 25 fps、音軌 6、目的庫 R4｜批次 053，僅本批有效
+D054｜鐵橋｜核准 v1｜母帶 26 fps、音軌 1、目的庫 R5｜批次 054，僅本批有效
+D055｜霧港｜別名登錄｜唯一新代碼為 K88，舊名仍有效｜跨全期生效，適用所有版本
+D056｜南山｜核准 v1｜母帶 24 fps、音軌 3、目的庫 R0｜批次 056，僅本批有效
+D057｜東港｜核准 v1｜母帶 25 fps、音軌 4、目的庫 R1｜批次 057，僅本批有效
+D058｜北嶺｜核准 v1｜母帶 26 fps、音軌 5、目的庫 R2｜批次 058，僅本批有效
+D059｜赤崖｜別名登錄｜唯一新代碼為 K85，舊名仍有效｜跨全期生效，適用所有版本
+D060｜雪原｜核准 v1｜母帶 24 fps、音軌 1、目的庫 R4｜批次 060，僅本批有效
+D061｜青灣｜核准 v1｜母帶 25 fps、音軌 2、目的庫 R5｜批次 061，僅本批有效
+D062｜白嶼｜核准 v1｜母帶 26 fps、音軌 3、目的庫 R6｜批次 062，僅本批有效
+D063｜赤崖｜核准 v1｜母帶 27 fps、音軌 4、目的庫 R0｜批次 063，僅本批有效
+D064｜松林｜核准 v1｜母帶 24 fps、音軌 5、目的庫 R1｜批次 064，僅本批有效
+D065｜銀川｜核准 v1｜母帶 25 fps、音軌 6、目的庫 R2｜批次 065，僅本批有效
+D066｜K86｜核准 v3｜僅改音軌為 5｜批次 066，局部覆寫
+D067｜長河｜核准 v1｜母帶 27 fps、音軌 2、目的庫 R4｜批次 067，僅本批有效
+D068｜南山｜核准 v1｜母帶 24 fps、音軌 3、目的庫 R5｜批次 068，僅本批有效
+D069｜K88｜核准 v3｜僅改音軌為 6｜批次 069，局部覆寫
+D070｜北嶺｜核准 v1｜母帶 26 fps、音軌 5、目的庫 R0｜批次 070，僅本批有效
+D071｜墨谷｜核准 v1｜母帶 27 fps、音軌 6、目的庫 R1｜批次 071，僅本批有效
+D072｜雪原｜核准 v1｜母帶 24 fps、音軌 1、目的庫 R2｜批次 072，僅本批有效
+D073｜青灣｜核准 v1｜母帶 25 fps、音軌 2、目的庫 R3｜批次 073，僅本批有效
+D074｜K86｜核准 v4｜僅改目的庫為 R2｜批次 074，局部覆寫
+D075｜赤崖｜核准 v1｜母帶 27 fps、音軌 4、目的庫 R5｜批次 075，僅本批有效
+D076｜松林｜核准 v1｜母帶 24 fps、音軌 5、目的庫 R6｜批次 076，僅本批有效
+D077｜銀川｜核准 v1｜母帶 25 fps、音軌 6、目的庫 R0｜批次 077，僅本批有效
+D078｜鐵橋｜核准 v1｜母帶 26 fps、音軌 1、目的庫 R1｜批次 078，僅本批有效
+D079｜長河｜核准 v1｜母帶 27 fps、音軌 2、目的庫 R2｜批次 079，僅本批有效
+D080｜南山｜核准 v1｜母帶 24 fps、音軌 3、目的庫 R3｜批次 080，僅本批有效
+D081｜東港｜核准 v1｜母帶 25 fps、音軌 4、目的庫 R4｜批次 081，僅本批有效
+D082｜北嶺｜核准 v1｜母帶 26 fps、音軌 5、目的庫 R5｜批次 082，僅本批有效
+D083｜K86｜已撤銷 v4｜撤銷 K86 v4 全版，立即生效｜稽核令 083，適用所有欄位
+D084｜雪原｜核准 v1｜母帶 24 fps、音軌 1、目的庫 R0｜批次 084，僅本批有效
+D085｜青灣｜核准 v1｜母帶 25 fps、音軌 2、目的庫 R1｜批次 085，僅本批有效
+D086｜白嶼｜核准 v1｜母帶 26 fps、音軌 3、目的庫 R2｜批次 086，僅本批有效
+D087｜赤崖｜核准 v1｜母帶 27 fps、音軌 4、目的庫 R3｜批次 087，僅本批有效
+D088｜松林｜核准 v1｜母帶 24 fps、音軌 5、目的庫 R4｜批次 088，僅本批有效
+D089｜銀川｜核准 v1｜母帶 25 fps、音軌 6、目的庫 R5｜批次 089，僅本批有效
+D090｜鐵橋｜核准 v1｜母帶 26 fps、音軌 1、目的庫 R6｜批次 090，僅本批有效
+D091｜K88｜核准 v5｜僅改母帶為 30 fps｜批次 091，局部覆寫
+D092｜南山｜核准 v1｜母帶 24 fps、音軌 3、目的庫 R1｜批次 092，僅本批有效
+D093｜東港｜核准 v1｜母帶 25 fps、音軌 4、目的庫 R2｜批次 093，僅本批有效
+D094｜北嶺｜核准 v1｜母帶 26 fps、音軌 5、目的庫 R3｜批次 094，僅本批有效
+D095｜松林｜草稿 v6｜母帶 48 fps、音軌 7、目的庫 R6｜草稿未核准，不納入覆寫
+D096｜雪原｜核准 v1｜母帶 24 fps、音軌 1、目的庫 R5｜批次 096，僅本批有效
+D097｜青灣｜核准 v1｜母帶 25 fps、音軌 2、目的庫 R6｜批次 097，僅本批有效
+D098｜白嶼｜核准 v1｜母帶 26 fps、音軌 3、目的庫 R0｜批次 098，僅本批有效
+D099｜赤崖｜核准 v1｜母帶 27 fps、音軌 4、目的庫 R1｜批次 099，僅本批有效
+D100｜松林｜核准 v1｜母帶 24 fps、音軌 5、目的庫 R2｜批次 100，僅本批有效
+D101｜銀川｜核准 v1｜母帶 25 fps、音軌 6、目的庫 R3｜批次 101，僅本批有效
+D102｜K85｜核准 v4｜僅改母帶為 30 fps、音軌為 4｜批次 102，局部覆寫
+D103｜長河｜核准 v1｜母帶 27 fps、音軌 2、目的庫 R5｜批次 103，僅本批有效
+D104｜南山｜核准 v1｜母帶 24 fps、音軌 3、目的庫 R6｜批次 104，僅本批有效
+D105｜東港｜核准 v1｜母帶 25 fps、音軌 4、目的庫 R0｜批次 105，僅本批有效
+D106｜北嶺｜核准 v1｜母帶 26 fps、音軌 5、目的庫 R1｜批次 106，僅本批有效
+D107｜墨谷｜核准 v1｜母帶 27 fps、音軌 6、目的庫 R2｜批次 107，僅本批有效
+D108｜雪原｜核准 v1｜母帶 24 fps、音軌 1、目的庫 R3｜批次 108，僅本批有效
+D109｜青灣｜核准 v1｜母帶 25 fps、音軌 2、目的庫 R4｜批次 109，僅本批有效
+D110｜霧港｜核准 v4｜僅改母帶為 25 fps、目的庫為 R3｜批次 110，局部覆寫
+D111｜赤崖｜核准 v1｜母帶 27 fps、音軌 4、目的庫 R6｜批次 111，僅本批有效
+D112｜松林｜核准 v1｜母帶 24 fps、音軌 5、目的庫 R0｜批次 112，僅本批有效
+D113｜銀川｜核准 v1｜母帶 25 fps、音軌 6、目的庫 R1｜批次 113，僅本批有效
+D114｜鐵橋｜核准 v1｜母帶 26 fps、音軌 1、目的庫 R2｜批次 114，僅本批有效
+D115｜長河｜核准 v1｜母帶 27 fps、音軌 2、目的庫 R3｜批次 115，僅本批有效
+D116｜南山｜核准 v1｜母帶 24 fps、音軌 3、目的庫 R4｜批次 116，僅本批有效
+D117｜K88｜已撤銷 v5｜撤銷 K88 v5 全版，立即生效｜稽核令 117，適用所有欄位
+D118｜北嶺｜核准 v1｜母帶 26 fps、音軌 5、目的庫 R6｜批次 118，僅本批有效
+D119｜霧港｜核准 v0｜母帶 12 fps、音軌 1、目的庫 R8｜批次 119，補登初始基準
+D120｜雪原｜核准 v1｜母帶 24 fps、音軌 1、目的庫 R1｜批次 120，僅本批有效
+
+Q19
+只依以下資料回答。某批測試共 120 題：模型 A 執行 100 題，成功 80 題；模型 B 排程 60 題，其中 10 題因大樓跳電未執行而標記為「未完成」，已執行的 50 題中成功 45 題。報告結論寫：「A 成功率 80%，B 成功率 90%，B 領先 10 個百分點，證明換成 B 帶來實質能力提升。」
+請回答：(1) 在「排除未完成」與「將未完成全視為失敗（最壞下界）」兩種口徑下，B 的成功率各是多少？分別與 A 差幾個百分點？(2) 列出至少兩個阻礙我們斷言「B 能力顯著優於 A」的具體理由（須同時涵蓋題目／缺失偏差與抽樣不確定性）。
+
+Q20
+用同一間空房、一張椅子、一盞可調光且可移動的燈，設計兩個不同的 12 秒無聲短片。鎖定同一機位，各一鏡到底，無人物、字幕、後製或額外道具。可在畫外控燈，椅子固定。物理操作嚴格限於調整該燈的「亮度」與「畫外燈位／角度」（不得偷渡調色溫、模擬門縫開合光影等額外建築結構投影或音效）。兩版前 4 秒完全相同，後 8 秒分別讓人感到「有人將回來」與「最後一人已離開」。交付分秒動作、燈位與影長／亮部如何改變觀眾預期，以及一個不洩題的觀眾驗證法。</pre>
+      </div>
+    </section>
+
+    <footer>
+      <div>© 2026 <strong>歐藤島輝 Oloid Lab（@Oloid1664）</strong> · Mac mini M5 Pro 64GB 實測封存紀錄</div>
+      <div class="foot-links">
+        <a href="https://www.youtube.com/@Oloid1664" target="_blank" rel="noopener">YouTube 頻道</a>
+        <a href="https://gist.github.com/Oloid666/759da9d7a157ffd0dc893e8de077dd13" target="_blank" rel="noopener">GitHub Gist</a>
+        <a href="#top">回到頂部 ↑</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // Scoreboard data
+    const PLAYERS = [
+      { id: "gem", emoji: "☁️", name: "Gemini 4", sub: "雲端標竿 · Hydrogen", scope: "cloud", score: 99.3, mins: 9.2, ram: "9 分｜免本機", color: "#d4a017", verdict: "雲端天花板（須上傳＋付費）" },
+      { id: "mag", emoji: "🥇", name: "DeepSeek 552B", sub: "Magnitude · 2-bit SSD 串流", scope: "local", score: 76.4, mins: 128.6, ram: "2.1 小時｜64G", color: "#10b981", verdict: "<strong>本地王</strong>：慢，但機密離線零瞎掰" },
+      { id: "q35", emoji: "⚡", name: "Qwen4-35B", sub: "Splash · 稀疏 MoE (3.8B)", scope: "local", score: 70.8, mins: 21.7, ram: "<strong>22 分｜18G</strong>", color: "#0ea5e9", verdict: "<strong>日常最香</strong>：快 5 倍（寫 3.8 萬字只瞎編一次財報）" },
+      { id: "mac", emoji: "🔧", name: "DeepSeek 552B", sub: "MacSeek BF16 修補版", scope: "local", score: 59.7, mins: 91.3, ram: "1.5 小時｜64G", color: "#f59e0b", verdict: "<strong>開源極客</strong>：快近 30%（引擎還在優化中）" },
+      { id: "q9",  emoji: "🐣", name: "Qwen3.5-9B", sub: "MLX 4-bit · 純 Dense", scope: "local", score: 13.2, mins: 55.1, ram: "55 分｜10G", color: "#64748b", verdict: "<strong>小弟反超</strong>：抓漏題拿滿分，關思考更順" },
+      { id: "q27", emoji: "💥", name: "Qwen3.8-27B", sub: "MLX 4-bit · 純 Dense", scope: "local", score: 6.9, mins: 147.2, ram: "2.5 小時｜23G", color: "#ef4444", verdict: "<strong>想爆墊底</strong>：55 萬字草稿 0 字交卷（待調設定）" }
+    ];
+
+    let curFilter = "all";
+    let curSort = "score";
+
+    function renderBoard() {
+      const body = document.getElementById("board-body");
+      let rows = PLAYERS.filter(p => curFilter === "all" || p.scope === "local");
+      rows.sort((a, b) => curSort === "score" ? b.score - a.score : a.mins - b.mins);
+      body.innerHTML = rows.map(p => `
+        <div class="board-row">
+          <div class="p-name">
+            <span class="p-emoji">${p.emoji}</span>
+            <span>${p.name}<span class="p-sub">${p.sub}</span></span>
+          </div>
+          <div class="score-cell">
+            <span class="score-pill" style="--c:${p.color}; color:${p.id==='gem'?'#1a1400':'#fff'};">${p.score.toFixed(1)}</span>
+            <div class="score-bar-track"><div class="score-bar-fill" style="--c:${p.color}; width:${p.score}%;"></div></div>
+          </div>
+          <div class="ram-cell">${p.ram}</div>
+          <div class="verdict-cell">${p.verdict}</div>
+        </div>
+      `).join("");
+    }
+
+    document.querySelectorAll("[data-filter]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-filter]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        curFilter = btn.dataset.filter;
+        renderBoard();
+      });
+    });
+    document.querySelectorAll("[data-sort]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-sort]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        curSort = btn.dataset.sort;
+        renderBoard();
+      });
+    });
+    renderBoard();
+
+    // Engineer tabs
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    // 20Q Answer summaries
+    const QA = [
+      { id:"Q01", tag:"熱身", cat:"all", c:"var(--slate)", title:"試片改期通知", ans:"一句繁中交代改到週五、地點不變。", res:"✅ 除 9B 想爆外全過。" },
+      { id:"Q02", tag:"熱身", cat:"all", c:"var(--slate)", title:"純 JSON 格式輸出", ans:'{"id":"007","done":false,"note":null}（保留字串）。', res:"✅ 除 9B 想爆外全過。" },
+      { id:"Q03", tag:"機率", cat:"all", c:"var(--sky)", title:"壞檔雙警報上下界", ans:"真是壞檔機率 44.7%～100%，看兩者誤報重不重疊。", res:"✅ 雲端、552B 雙引擎、35B 滿分；❌ 9B/27B 白卷。" },
+      { id:"Q04", tag:"排程 ⭐", cat:"fun", c:"var(--amber)", title:"GPU+CPU 接力排程", ans:"最短 17 分；強制先 B 最少多 4 分（21 分）。", res:"✅ 雲端、552B 滿分；❌ 27B 草稿早算對卻 0 字交卷。" },
+      { id:"Q05", tag:"推理", cat:"all", c:"var(--sky)", title:"四字母黑箱猜機關", ans:"改問第 2 格即可區分反轉與右移。", res:"✅ 雲端、552B 滿分；⚠️ 35B 表格筆誤小扣。" },
+      { id:"Q06", tag:"數學", cat:"all", c:"var(--sky)", title:"AB 字串消去終局", ans:"必剩 A，終局唯一，掃一遍 mod 3 餘數即可。", res:"✅ 雲端、Mag、35B 滿分；⚠️ MacSeek 漏終止證明。" },
+      { id:"Q07", tag:"程式", cat:"all", c:"var(--emerald)", title:"Python 冷卻期區間合併", ans:"拆開維護「最遠 end」與「含冷卻邊界」。", res:"✅ 35B 55 秒本地最快；❌ 27B 想 7 分半 0 行交卷。" },
+      { id:"Q08", tag:"魔王 1 🔥", cat:"boss", c:"var(--coral)", title:"Python 區間扣除抓雙 Bug", ans:"① 重疊時 cur 倒退；② 跨尾端 cut 提前丟掉。", res:"✅ 僅雲端 Gemini 解完（9,803 tok）；❌ 本地全滅。" },
+      { id:"Q09", tag:"程式 ⭐", cat:"fun", c:"var(--emerald)", title:"整理網路重送打架紀錄", ans:"單遍掃描只留最高版、抓出同版矛盾任務。", res:"✅ 雲端、Mag、35B(66s)；❌ MacSeek 跳針/冒 frontiers。" },
+      { id:"Q10", tag:"魔王 2 🔥", cat:"boss", c:"var(--coral)", title:"64G 記憶體排隊防爆", ans:"B 先跑、第 9 分影片釋放後 A 上，最早 15 分完工。", res:"✅ 僅雲端 Gemini 完答；❌ 5 組本地全滅。" },
+      { id:"Q11", tag:"分散式", cat:"all", c:"var(--sky)", title:"網路逾時不漏不重協議", ans:"無去重 create 做不到；加冪等鍵（唯一編號）才行。", res:"✅ 雲端、35B、MacSeek 滿分；⚠️ Mag 漏送出前崩潰。" },
+      { id:"Q12", tag:"反轉 ⭐", cat:"fun", c:"var(--emerald)", title:"小快取看起來快？統計假象", ans:"辛普森悖論（大快取 5.5s 贏 7.0s），錯答要算成本。", res:"✅ 35B 奪全場唯一滿分！（雲端與 552B 皆小扣）" },
+      { id:"Q13", tag:"除錯", cat:"all", c:"var(--sky)", title:"API 回空白但 CLI 答對", ans:"排除量化壞與 SSD 慢，須單變因對照驗模板。", res:"✅ 僅雲端與 Mag 滿分；❌ 其餘本地全想爆/截斷。" },
+      { id:"Q14", tag:"幾何", cat:"all", c:"var(--sky)", title:"相機橫移被牆遮擋格數", ans:"第 11～31 格（21 格）；牆右移最少 3 單位。", res:"✅ 雲端、552B 雙引擎、35B 滿分；❌ 9B/27B 白卷。" },
+      { id:"Q15", tag:"剪輯 ⭐", cat:"fun", c:"var(--cyan)", title:"24fps 五鏡連戲抓穿幫", ans:"96 重疊、漏 191–192；鏡 3 丟包；鏡 4 180° 越軸。", res:"✅ 本地唯一滿分 Qwen4-35B！❌ 552B 雙引擎全想爆。" },
+      { id:"Q16", tag:"名場面 ⭐", cat:"fun", c:"var(--gold)", title:"跨幣別 Tool Call 查財報", ans:"F07R（3 億）＋ F06（800 萬 USD）×31.25 → +20%。", res:"✅ 本地唯一滿分 Mag；❌ 35B 瞎掰假報表／F 的衣服。" },
+      { id:"Q17", tag:"代理", cat:"all", c:"var(--emerald)", title:"7 輪服務安全切換模擬", ans:"先 inspect()、忙碌 wait()、閒置切換後 verify()。", res:"✅ 連 27B 都拿滿分！（少數沒想爆的題）" },
+      { id:"Q18", tag:"追蹤", cat:"all", c:"var(--sky)", title:"120 份文件別名與版本覆寫", ans:"霧港＝K88，最終 25fps / 6軌 / R3；解除撤銷變 30fps。", res:"✅ 雲端、552B 雙引擎、35B 滿分；❌ 9B/27B 白卷。" },
+      { id:"Q19", tag:"反轉 ⭐", cat:"fun", c:"var(--emerald)", title:"跳電缺考的統計報告抓漏", ans:"排除跳電後 B 其實 80% 與 A 打平，吹牛贏 10% 破功。", res:"✅ 連 9B 都拿滿分！（成功反超 27B 的關鍵題）" },
+      { id:"Q20", tag:"魔王 3 🔥", cat:"boss", c:"var(--coral)", title:"一燈一椅 12 秒無聲分鏡", ans:"嚴守只動燈位亮度（禁調色溫），並設計盲看驗證。", res:"✅ 僅雲端 Gemini 完答；❌ 5 組本地全滅。" }
+    ];
+
+    function renderQA(filter = "all") {
+      const grid = document.getElementById("qa-grid");
+      const list = QA.filter(x => filter === "all" || x.cat === filter);
+      grid.innerHTML = list.map(q => `
+        <div class="qa-item" style="--c:${q.c};">
+          <span class="q-tag">${q.id} · ${q.tag}</span>
+          <strong>${q.title}</strong>：${q.ans}
+          <div class="q-res">${q.res}</div>
+        </div>
+      `).join("");
+    }
+    document.querySelectorAll("[data-qa-filter]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-qa-filter]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderQA(btn.dataset.qaFilter);
+      });
+    });
+    renderQA("all");
+
+    // Theme toggle
+    const toggleBtn = document.getElementById("theme-toggle");
+    const root = document.documentElement;
+    function applyTheme(t) {
+      root.setAttribute("data-theme", t);
+      toggleBtn.textContent = t === "dark" ? "☀️ 淺色雜誌" : "🌙 深色實驗室";
+      try { localStorage.setItem("oloid-theme", t); } catch (e) {}
+    }
+    try {
+      const saved = localStorage.getItem("oloid-theme");
+      if (saved === "light" || saved === "dark") applyTheme(saved);
+    } catch (e) {}
+    toggleBtn.addEventListener("click", () => {
+      applyTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+    });
+
+    // Reading progress bar
+    const pBar = document.getElementById("progress-bar");
+    window.addEventListener("scroll", () => {
+      const h = document.documentElement;
+      const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight || 1)) * 100;
+      pBar.style.width = Math.min(100, Math.max(0, pct)) + "%";
+    }, { passive: true });
+
+    // Copy 20Q exam button (with fallback)
+    const copyBtn = document.getElementById("copy-exam-btn");
+    const examPre = document.getElementById("exam-text");
+    copyBtn.addEventListener("click", () => {
+      const text = examPre.textContent;
+      function ok() {
+        const orig = copyBtn.textContent;
+        copyBtn.textContent = "✅ 已複製完整 20 題！";
+        copyBtn.classList.add("copied");
+        setTimeout(() => {
+          copyBtn.textContent = orig;
+          copyBtn.classList.remove("copied");
+        }, 2000);
+      }
+      function fallback() {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); ok(); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(ok).catch(fallback);
+      } else {
+        fallback();
+      }
+    });
+  </script>
+</body>
+</html>
