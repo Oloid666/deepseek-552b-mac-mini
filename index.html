@@ -165,6 +165,31 @@
     transition: transform 0.15s ease, border-color 0.2s ease;
   }
   .theme-btn:hover { border-color: var(--cyan); transform: translateY(-1px); }
+  .masthead-actions { display: flex; align-items: center; gap: 8px; }
+  .lang-switch {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    border-radius: 999px;
+    padding: 2px;
+    gap: 2px;
+  }
+  .lang-pill {
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--text-muted);
+    white-space: nowrap;
+    line-height: 1.2;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .lang-pill:hover { color: var(--text); text-decoration: none; }
+  .lang-pill.active {
+    background: linear-gradient(90deg, var(--cyan), var(--emerald));
+    color: #04111d;
+  }
 
   /* Layout Container */
   .container {
@@ -1066,7 +1091,13 @@
         <a href="#buying">買機速查</a>
         <a href="#exam">複製 20 題</a>
       </nav>
-      <button id="theme-toggle" class="theme-btn" type="button">☀️ 淺色雜誌</button>
+      <div class="masthead-actions">
+        <div class="lang-switch" aria-label="Language switch">
+          <span class="lang-pill active">繁中</span>
+          <a class="lang-pill" href="./en/">EN</a>
+        </div>
+        <button id="theme-toggle" class="theme-btn" type="button">☀️ 淺色雜誌</button>
+      </div>
     </div>
   </header>
 
